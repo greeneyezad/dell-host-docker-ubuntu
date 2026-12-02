@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dell Precision 16s — Host &amp; Ubuntu 24.04 Desktop LTS</title>
+<style>
+  :root{
+    --bg:#0b1017; --panel:#131b26; --panel-2:#0f1620; --line:#22303f;
+    --ink:#e8eef6; --muted:#8ea1b8; --accent:#67c3ff; --ok:#3ddc97;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:radial-gradient(1200px 600px at 15% -10%, #16304a 0%, transparent 60%), var(--bg);
+    color:var(--ink); font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height:100vh;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:32px 22px 56px}
+  header.top{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin-bottom:28px}
+  .brand{font-size:19px; font-weight:650; letter-spacing:.2px}
+  .brand span{color:var(--muted); font-weight:450; font-size:13px; margin-left:8px}
+  .pill{display:inline-flex; align-items:center; gap:8px; padding:7px 13px; border:1px solid var(--line);
+    border-radius:999px; background:var(--panel-2); font-size:13px; color:var(--muted)}
+  .dot{width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 4px rgba(61,220,151,.14)}
+  .grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:22px; align-items:start}
+  @media (max-width:940px){ .grid{grid-template-columns:1fr} }
+  .card{background:linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%); border:1px solid var(--line);
+    border-radius:16px; padding:22px}
+  .eyebrow{text-transform:uppercase; letter-spacing:.14em; font-size:11px; color:var(--accent); margin:0 0 6px}
+  h1{margin:0 0 4px; font-size:26px; letter-spacing:-.3px}
+  .sub{margin:0 0 18px; color:var(--muted); font-size:13.5px}
+  dl.specs{display:grid; grid-template-columns:auto 1fr; gap:11px 16px; margin:0}
+  dl.specs dt{color:var(--muted); font-size:13px; white-space:nowrap}
+  dl.specs dd{margin:0; font-size:13.5px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .chip{font-size:12px; color:#bcd0e4; background:#182533; border:1px solid var(--line); border-radius:8px; padding:5px 9px}
+  .guest-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+  .guest h2{margin:0 0 4px; font-size:20px; letter-spacing:-.2px}
+  .guest p.lead{margin:0 0 16px; color:var(--muted); font-size:13.5px; max-width:56ch}
+  .actions{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px}
+  .btn{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-size:13.5px; font-weight:600;
+    padding:10px 15px; border-radius:10px; border:1px solid #2f5f85; color:#dff0ff;
+    background:linear-gradient(180deg,#1d5a86,#164565)}
+  .btn.ghost{background:transparent; border-color:var(--line); color:var(--muted); font-weight:500}
+  .btn:hover{filter:brightness(1.12)}
+  .screen{position:relative; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#05080c;
+    aspect-ratio:16/10; box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
+  .screen iframe{position:absolute; inset:0; width:100%; height:100%; border:0; background:#05080c}
+  footer{margin-top:26px; color:var(--muted); font-size:12.5px; display:flex; flex-wrap:wrap; gap:14px}
+  footer a{color:#9dc7ea; text-decoration:none}
+  footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Dell Precision 16s<span>5 Series · PW516260</span></div>
+    <div class="pill"><span class="dot"></span> Ubuntu 24.04 Desktop LTS running</div>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <p class="eyebrow">Host</p>
+      <h1>Dell Precision 16s</h1>
+      <p class="sub">Mobile workstation, PW516260</p>
+      <dl class="specs">
+        <dt>Processor</dt><dd>Intel Core Ultra 5 336H vPro · 12 cores, up to 4.6 GHz</dd>
+        <dt>NPU</dt><dd>Intel AI Boost · 47 TOPS</dd>
+        <dt>Memory</dt><dd>32 GB LPCAMM2, up to 8533 MT/s LPDDR5X</dd>
+        <dt>Storage</dt><dd>512 GB NVMe SSD, Gen4x4 TLC</dd>
+        <dt>Display</dt><dd>16&quot; WUXGA 1920×1200 (16:10), 400 nits</dd>
+        <dt>Graphics</dt><dd>Intel integrated graphics</dd>
+        <dt>Wireless</dt><dd>Wi-Fi 7 BE211 · Bluetooth 6.0</dd>
+        <dt>Battery</dt><dd>70 Wh, 3-cell, ExpressCharge</dd>
+        <dt>Chassis</dt><dd>Aluminum · 1.9 kg (4.2 lb)</dd>
+        <dt>Operating system</dt><dd>Ubuntu 24.04 Desktop LTS, pre-installed</dd>
+      </dl>
+      <div class="chips">
+        <span class="chip">2× Thunderbolt 4</span>
+        <span class="chip">2× USB-A</span>
+        <span class="chip">HDMI 2.1</span>
+        <span class="chip">RJ45 1 GbE</span>
+        <span class="chip">FHD IR camera</span>
+      </div>
+    </section>
+
+    <section class="card guest">
+      <div class="guest-head">
+        <div>
+          <p class="eyebrow">Native LXC/Docker computer</p>
+          <h2>Ubuntu 24.04 Desktop LTS</h2>
+        </div>
+        <span class="pill"><span class="dot"></span> Running</span>
+      </div>
+      <p class="lead">
+        Pre-installed Ubuntu 24.04.5 LTS with GNOME 46, running as a container on the
+        host kernel — no QEMU/TCG emulation. The screen below is the live desktop.
+      </p>
+      <div class="actions">
+        <a class="btn" id="openDesktop" href="#" target="_blank" rel="noopener">Open full desktop</a>
+        <a class="btn ghost" href="/dell_precision_16s_simulator%20(1).html">Hardware simulator</a>
+      </div>
+      <div class="screen">
+        <iframe id="desktopFrame" title="Ubuntu 24.04 Desktop LTS" loading="lazy"></iframe>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span>Container <code>ubuntu-desktop-precision</code></span>
+    <span>1920×1200 display</span>
+    <span>Streamed to the browser with noVNC</span>
+  </footer>
+</div>
+
+<script>
+  // The desktop runs in its own preview tab on the neighbouring host port.
+  var host = window.location.hostname;
+  var base;
+  if (/^3000-/.test(host)) {
+    base = window.location.protocol + '//' + host.replace(/^3000-/, '3001-');
+  } else if (host === 'localhost' || host === '127.0.0.1') {
+    base = window.location.protocol + '//' + host + ':3001';
+  } else {
+    base = window.location.protocol + '//' + host;
+  }
+  var vnc = base + '/vnc.html?autoconnect=true&resize=scale&reconnect=true&path=websockify';
+  document.getElementById('openDesktop').href = vnc;
+  document.getElementById('desktopFrame').src = vnc;
+</script>
+</body>
+</html>
