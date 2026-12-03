@@ -97,11 +97,11 @@
         host kernel — no QEMU/TCG emulation. The screen below is the live desktop.
       </p>
       <div class="actions">
-        <a class="btn" id="openDesktop" href="#" target="_blank" rel="noopener">Open full desktop</a>
+        <a class="btn" id="openDesktop" href="boot.html" target="_blank" rel="noopener">Open full desktop</a>
         <a class="btn ghost" href="/dell_precision_16s_simulator%20(1).html">Hardware simulator</a>
       </div>
       <div class="screen">
-        <iframe id="desktopFrame" title="Ubuntu 24.04 Desktop LTS" loading="lazy"></iframe>
+        <iframe id="desktopFrame" src="boot.html?embed=1" title="Dell Precision 16s boot screen and live Ubuntu desktop"></iframe>
       </div>
     </section>
   </div>
@@ -113,20 +113,6 @@
   </footer>
 </div>
 
-<script>
-  // The desktop runs in its own preview tab on the neighbouring host port.
-  var host = window.location.hostname;
-  var base;
-  if (/^3000-/.test(host)) {
-    base = window.location.protocol + '//' + host.replace(/^3000-/, '3001-');
-  } else if (host === 'localhost' || host === '127.0.0.1') {
-    base = window.location.protocol + '//' + host + ':3001';
-  } else {
-    base = window.location.protocol + '//' + host;
-  }
-  var vnc = base + '/vnc.html?autoconnect=true&resize=scale&reconnect=true&path=websockify';
-  document.getElementById('openDesktop').href = vnc;
-  document.getElementById('desktopFrame').src = vnc;
-</script>
+<!-- The boot screen and live noVNC desktop are served same-origin from boot.html. -->
 </body>
 </html>
