@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dell Precision 16s — Host &amp; Ubuntu 24.04 Desktop LTS</title>
+<title>Dell Precision 16s — Host &amp; Kali GNU/Linux Desktop</title>
 <style>
   :root{
     --bg:#0b1017; --panel:#131b26; --panel-2:#0f1620; --line:#22303f;
@@ -55,7 +55,7 @@
 <div class="wrap">
   <header class="top">
     <div class="brand">Dell Precision 16s<span>5 Series · PW516260</span></div>
-    <div class="pill"><span class="dot"></span> Ubuntu 24.04 Desktop LTS running</div>
+    <div class="pill"><span class="dot"></span> Kali GNU/Linux Rolling running</div>
   </header>
 
   <div class="grid">
@@ -73,7 +73,7 @@
         <dt>Wireless</dt><dd>Wi-Fi 7 BE211 · Bluetooth 6.0</dd>
         <dt>Battery</dt><dd>70 Wh, 3-cell, ExpressCharge</dd>
         <dt>Chassis</dt><dd>Aluminum · 1.9 kg (4.2 lb)</dd>
-        <dt>Operating system</dt><dd>Ubuntu 24.04 Desktop LTS, pre-installed</dd>
+        <dt>Operating system</dt><dd>Kali GNU/Linux Rolling, pre-installed</dd>
       </dl>
       <div class="chips">
         <span class="chip">2× Thunderbolt 4</span>
@@ -88,21 +88,21 @@
       <div class="guest-head">
         <div>
           <p class="eyebrow">Native LXC/Docker computer</p>
-          <h2>Ubuntu 24.04 Desktop LTS</h2>
+          <h2>Kali GNU/Linux Rolling</h2>
         </div>
         <span class="pill"><span class="dot"></span> Running</span>
       </div>
       <p class="lead">
-        Pre-installed Ubuntu 24.04.5 LTS with a Fluxbox desktop, running as a container
+        Pre-installed Kali GNU/Linux Rolling with the XFCE desktop, running as a container
         on the host kernel — no QEMU/TCG emulation. The screen below powers on through
-        the Dell boot screen, then shows the live desktop.
+        the Dell POST screen and UEFI boot menu, then shows the live desktop.
       </p>
       <div class="actions">
         <a class="btn" id="openDesktop" href="boot.html" target="_blank" rel="noopener">Open full desktop</a>
         <a class="btn ghost" href="/dell_precision_16s_simulator%20(1).html">Hardware simulator</a>
       </div>
       <div class="screen">
-        <iframe id="desktopFrame" src="boot.html?embed=1" title="Dell Precision 16s boot screen and live Ubuntu desktop"></iframe>
+        <iframe id="desktopFrame" src="boot.html?embed=1" title="Dell Precision 16s boot menu and live Kali desktop"></iframe>
       </div>
     </section>
   </div>

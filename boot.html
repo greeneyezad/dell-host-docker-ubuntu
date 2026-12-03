@@ -4,196 +4,150 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dell Precision 16s — Power-On</title>
-<style>
-  :root{
-    --ink:#e8eef6; --muted:#8b97a6; --accent:#67c3ff; --line:#1c2530;
-    --panel:#0b1017; --ok:#3ddc97;
-  }
-  *{box-sizing:border-box}
-  html,body{height:100%;margin:0;background:#000;color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    overflow:hidden}
-  .mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
-
-  /* ---------- Dell boot splash ---------- */
-  #boot{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;transition:opacity .45s ease;z-index:20}
-  #boot.done{opacity:0;pointer-events:none}
-
-  .logo{width:148px;height:148px;opacity:0;transform:scale(.94);
-    animation:logoIn .7s ease .15s forwards}
-  @keyframes logoIn{to{opacity:1;transform:scale(1)}}
-
-  .model{margin-top:22px;font-size:15px;letter-spacing:.22em;text-transform:uppercase;
-    color:#c7d2df;opacity:0;animation:fadeIn .8s ease 1s forwards}
-  @keyframes fadeIn{to{opacity:1}}
-
-  .bar{margin-top:26px;width:260px;height:4px;border-radius:2px;background:#161d26;overflow:hidden;
-    opacity:0;animation:fadeIn .6s ease 1.4s forwards}
-  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f8fd0,#67c3ff);
-    animation:fill 10s linear forwards}
-  @keyframes fill{to{width:100%}}
-
-  .stage{margin-top:12px;height:16px;font-size:11px;letter-spacing:.08em;color:#7f8b9a;
-    opacity:0;animation:fadeIn .6s ease 1.6s forwards}
-
-  .post{position:fixed;left:26px;bottom:52px;max-width:min(72ch,70vw);font-size:11.5px;
-    line-height:1.75;color:#93a0af;z-index:21}
-  .post div{opacity:0;animation:fadeIn .25s ease forwards}
-
-  .hints{position:fixed;right:26px;bottom:22px;font-size:11px;letter-spacing:.12em;
-    color:#5f6a78;z-index:21;opacity:0;animation:fadeIn .8s ease 2s forwards}
-  .hints b{color:#8b97a6;font-weight:600}
-
-  .corner{position:fixed;top:20px;left:26px;font-size:10.5px;letter-spacing:.28em;
-    text-transform:uppercase;color:#4c5663;z-index:21}
-
-  /* ---------- handoff ---------- */
-  #handoff{position:fixed;inset:0;background:#000;display:none;flex-direction:column;
-    align-items:center;justify-content:center;gap:14px;z-index:22}
-  #handoff.show{display:flex}
-  #handoff .txt{font-size:13px;color:#aeb9c6;letter-spacing:.06em}
-  #handoff .dots{display:flex;gap:6px}
-  #handoff .dots i{width:6px;height:6px;border-radius:50%;background:#3f4c5c;
-    animation:pulse 1s ease-in-out infinite}
-  #handoff .dots i:nth-child(2){animation-delay:.16s}
-  #handoff .dots i:nth-child(3){animation-delay:.32s}
-  @keyframes pulse{0%,100%{background:#3f4c5c}50%{background:var(--accent)}}
-
-  /* ---------- desktop ---------- */
-  #desktop{position:fixed;inset:0;display:none;flex-direction:column;background:#05080c;z-index:23}
-  #desktop.show{display:flex}
-  #desktop .topbar{height:36px;flex:none;display:flex;align-items:center;justify-content:space-between;
-    gap:12px;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line);
-    font-size:12px;color:#b9c6d5}
-  #desktop .topbar .left{display:flex;align-items:center;gap:9px;min-width:0}
-  #desktop .topbar .left .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);
-    box-shadow:0 0 0 3px rgba(61,220,151,.14);flex:none}
-  #desktop .topbar .left span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #desktop .topbar .right{display:flex;gap:6px;flex:none}
-  #desktop .topbar button{font:inherit;font-size:11.5px;color:#c7d2df;background:#131b26;
-    border:1px solid #22303f;border-radius:6px;padding:5px 9px;cursor:pointer}
-  #desktop .topbar button:hover{background:#1a2634}
-  #desktop .topbar button.danger:hover{background:#3a1d22;border-color:#6b2b34;color:#ffd9dd}
-  #desktop iframe{flex:1;width:100%;border:0;background:#05080c}
-
-  body.embed #desktop .topbar{display:none}
-  body.embed .hints{display:none}
-</style>
+<link rel="stylesheet" href="assets/boot.css">
 </head>
 <body>
 
-<div id="boot">
-  <span class="corner">Dell Inc.</span>
-
-  <!-- Dell wordmark -->
-  <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Dell">
-    <circle cx="100" cy="100" r="91" fill="none" stroke="#f2f5f8" stroke-width="10"/>
-    <text x="100" y="118" text-anchor="middle" fill="#f2f5f8"
-      font-family="Arial,Helvetica,sans-serif" font-size="47" font-weight="700"
-      letter-spacing="1.5">DELL</text>
-  </svg>
-
-  <div class="model">Precision 16s</div>
-  <div class="bar"><i></i></div>
-  <div class="stage mono" id="stage">Power-on self-test (POST)…</div>
-
-  <div class="post mono" id="post"></div>
-  <div class="hints mono"><b>F2</b> Setup &nbsp; <b>F12</b> Boot Menu &nbsp; <b>Ctrl+Esc</b> BIOS Recovery</div>
+<!-- ============ 1. Dell POST splash (Dell logo + spinner) ============ -->
+<div id="splash" class="screen active">
+  <div class="splash-mark">
+    <svg viewBox="0 0 200 200" class="dell-logo" role="img" aria-label="Dell">
+      <circle cx="100" cy="100" r="92" fill="none" stroke="#007db8" stroke-width="9"/>
+      <text x="100" y="120" text-anchor="middle" fill="#007db8"
+            font-family="Arial, Helvetica, sans-serif" font-size="45"
+            font-weight="700" letter-spacing="1.5">DELL</text>
+    </svg>
+    <div class="spinner" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+  <div class="splash-keys">F2 Setup&nbsp;&nbsp;&nbsp;F12 Boot Options</div>
 </div>
 
-<div id="handoff">
-  <div class="txt">Starting Ubuntu 24.04.5 LTS</div>
-  <div class="dots"><i></i><i></i><i></i></div>
+<!-- ============ 2. Dell UEFI boot menu ============ -->
+<div id="menu" class="screen bios">
+  <p class="help">
+    Use the &uarr;(Up) and &darr;(Down) arrow keys to move the pointer to the<br>
+    desired boot device. Press [Enter] to attempt the boot or ESC to Cancel. (* = Password Required)
+  </p>
+  <p class="status" id="bootStatus">Boot mode is set to: UEFI; Secure Boot: OFF</p>
+  <div id="menuBody" class="menu-body"></div>
+  <div class="bios-foot">
+    <span id="footModel">Precision 16s</span>
+    <span>BIOS Revision 1.19.0</span>
+    <span>Dell</span>
+  </div>
 </div>
 
+<!-- ============ 3. GRUB (Kali Linux) ============ -->
+<div id="grub" class="screen bios">
+  <div class="grub-head">GNU GRUB&nbsp; version 2.12</div>
+  <div id="grubList" class="grub-list"></div>
+  <p class="grub-help">
+    Use the &uarr; and &darr; keys to select which entry is highlighted.<br>
+    Press enter to boot the selected OS, `e' to edit the commands before booting<br>
+    or `c' for a command-line.
+  </p>
+  <div class="grub-bar"></div>
+</div>
+
+<!-- ============ 4. Kernel / init hand-off ============ -->
+<div id="boot" class="screen bios">
+  <div id="bootLog" class="boot-log"></div>
+</div>
+
+<!-- ============ 5. Dell BIOS Setup ============ -->
+<div id="setup" class="screen bios">
+  <div class="setup-head">
+    <span class="setup-brand">Dell</span>
+    <nav id="setupTabs" class="setup-tabs"></nav>
+  </div>
+  <div class="setup-body">
+    <div id="setupItems" class="setup-items"></div>
+    <aside id="setupHelp" class="setup-help"></aside>
+  </div>
+  <div class="bios-foot setup-foot">
+    <span>Esc Exit</span><span>&larr;&rarr; Select Screen</span><span>&uarr;&darr; Select Item</span>
+    <span>Enter Select</span><span>F9 Setup Defaults</span><span>F10 Save and Exit</span>
+  </div>
+</div>
+
+<!-- ============ 6. BIOS Flash Update ============ -->
+<div id="flash" class="screen bios">
+  <p class="help">BIOS Flash Update Utility</p>
+  <p class="status" id="flashStatus">Select the BIOS image to flash, then press [Enter].</p>
+  <div id="flashBody" class="flash-body"></div>
+  <div class="bios-foot">
+    <span>Esc Cancel</span><span>Precision 16s</span><span>BIOS Revision 1.19.0</span><span>Dell</span>
+  </div>
+</div>
+
+<!-- ============ 7. Dell ePSA Diagnostics ============ -->
+<div id="diag" class="screen bios">
+  <p class="help">Dell ePSA Diagnostics &nbsp;v4303.101</p>
+  <p class="status" id="diagStatus">Running pre-boot system assessment…</p>
+  <div id="diagBody" class="diag-body"></div>
+  <div class="bios-foot">
+    <span>Esc Exit</span><span>Precision 16s</span><span>Service Tag PW516260</span><span>Dell</span>
+  </div>
+</div>
+
+<!-- ============ 8. Intel MEBx ============ -->
+<div id="mebx" class="screen bios">
+  <p class="help">Intel(R) Management Engine BIOS Extension v16.1.25.2030</p>
+  <div id="mebxBody" class="mebx-body"></div>
+  <div class="bios-foot">
+    <span>Esc Exit</span><span>Precision 16s</span><span>MEBx 16.1.25.2030</span><span>Dell</span>
+  </div>
+</div>
+
+<!-- ============ 9. Change boot mode ============ -->
+<div id="mode" class="screen bios">
+  <p class="help">Change Boot Mode Settings</p>
+  <p class="status" id="modeStatus"></p>
+  <div id="modeBody" class="mode-body"></div>
+  <div class="bios-foot">
+    <span>Esc Cancel</span><span>Precision 16s</span><span>BIOS Revision 1.19.0</span><span>Dell</span>
+  </div>
+</div>
+
+<!-- ============ 10. Device configuration ============ -->
+<div id="device" class="screen bios">
+  <p class="help">Device Configuration</p>
+  <p class="status">Onboard devices</p>
+  <div id="deviceBody" class="device-body"></div>
+  <div class="bios-foot">
+    <span>Esc Exit</span><span>Precision 16s</span><span>BIOS Revision 1.19.0</span><span>Dell</span>
+  </div>
+</div>
+
+<!-- ============ 11. SupportAssist OS Recovery ============ -->
+<div id="recovery" class="screen bios">
+  <p class="help">Dell SupportAssist OS Recovery</p>
+  <p class="status" id="recoveryStatus">Recovery environment starting…</p>
+  <div id="recoveryBody" class="recovery-body"></div>
+  <div class="bios-foot">
+    <span>Esc Exit</span><span>Precision 16s</span><span>SupportAssist 3.3</span><span>Dell</span>
+  </div>
+</div>
+
+<!-- ============ 12. Live Kali desktop (noVNC) ============ -->
 <div id="desktop">
   <div class="topbar">
     <div class="left">
       <span class="dot"></span>
-      <span>Dell Precision 16s &middot; Ubuntu 24.04 LTS &middot; Native LXC/Docker</span>
+      <span>Dell Precision 16s &middot; Kali GNU/Linux Rolling &middot; Native LXC/Docker</span>
     </div>
     <div class="right">
-      <button id="restart" title="Power cycle">Restart</button>
-      <button id="fullscreen" title="Full screen">Full screen</button>
-      <button id="poweroff" class="danger" title="Power off">Power off</button>
+      <button id="restart" type="button" title="Power cycle">Restart</button>
+      <button id="fullscreen" type="button" title="Full screen">Full screen</button>
+      <button id="poweroff" type="button" class="danger" title="Power off">Power off</button>
     </div>
   </div>
-  <iframe id="vnc" title="Ubuntu 24.04 LTS desktop"
-    allow="clipboard-read; clipboard-write; fullscreen"></iframe>
+  <iframe id="vnc" title="Kali GNU/Linux desktop"
+          allow="clipboard-read; clipboard-write; fullscreen"></iframe>
 </div>
 
-<script>
-(function () {
-  var params = new URLSearchParams(location.search);
-  if (params.get('embed') === '1') document.body.classList.add('embed');
-
-  var SPLASH_MS = 10000;   // Dell logo / POST, ~10 seconds
-  var HANDOFF_MS = 1500;
-
-  var stages = [
-    [0,    'Power-on self-test (POST)…'],
-    [2000, 'Initializing UEFI firmware…'],
-    [3800, 'Verifying Secure Boot signature…'],
-    [5400, 'Selecting boot device: NVMe 512 GB…'],
-    [7000, 'Loading GRUB 2.12…'],
-    [8600, 'Starting Linux kernel 6.8.0…']
-  ];
-
-  var post = [
-    [300,  'Dell Inc. Precision 16s (PW516260)'],
-    [900,  'BIOS 1.19.0 · UEFI 2.10 · Intel Core Ultra 5 336H vPro'],
-    [1600, 'Memory test: 32768 MB LPCAMM2 @ 8533 MT/s .... OK'],
-    [2300, 'NVMe: 512 GB PCIe Gen4x4 .... OK'],
-    [3000, 'Intel vPro · TPM 2.0 .... Ready'],
-    [3700, 'Secure Boot: Enabled (Microsoft UEFI CA)'],
-    [4400, 'Boot order: UEFI NVMe > USB > PXE'],
-    [5100, 'Boot device: NVMe0n1p1 (EFI System Partition)'],
-    [6000, 'GRUB 2.12 -> Ubuntu 24.04.5 LTS (6.8.0-51-generic)'],
-    [7500, '[ OK ] Reached target Graphical Interface']
-  ];
-
-  var postEl = document.getElementById('post');
-  var stageEl = document.getElementById('stage');
-
-  post.forEach(function (line) {
-    var d = document.createElement('div');
-    d.textContent = line[1];
-    d.style.animationDelay = (line[0] / 1000) + 's';
-    postEl.appendChild(d);
-  });
-
-  stages.forEach(function (s) {
-    setTimeout(function () { stageEl.textContent = s[1]; }, s[0]);
-  });
-
-  // Build the desktop URL (same origin, proxied by nginx).
-  var vncUrl = 'vnc/vnc.html?autoconnect=true&resize=scale&reconnect=true' +
-               '&reconnect_delay=2000&path=websockify';
-
-  setTimeout(function () {
-    document.getElementById('boot').classList.add('done');
-    document.getElementById('handoff').classList.add('show');
-
-    setTimeout(function () {
-      document.getElementById('handoff').classList.remove('show');
-      document.getElementById('vnc').src = vncUrl;
-      document.getElementById('desktop').classList.add('show');
-    }, HANDOFF_MS);
-  }, SPLASH_MS);
-
-  document.getElementById('restart').addEventListener('click', function () {
-    location.reload();
-  });
-  document.getElementById('fullscreen').addEventListener('click', function () {
-    var el = document.documentElement;
-    if (document.fullscreenElement) { document.exitFullscreen(); }
-    else if (el.requestFullscreen) { el.requestFullscreen(); }
-  });
-  document.getElementById('poweroff').addEventListener('click', function () {
-    location.href = 'dell_precision_16s_simulator%20(1).html';
-  });
-})();
-</script>
+<script src="assets/boot.js"></script>
 </body>
 </html>

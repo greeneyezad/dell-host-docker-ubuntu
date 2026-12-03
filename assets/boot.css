@@ -1,0 +1,158 @@
+/* Dell Precision 16s — firmware screens (POST, UEFI boot menu, BIOS setup). */
+
+:root{
+  --blue-text:#3f5cff;
+  --yellow:#ffff00;
+  --bar-blue:#0000cc;
+  --sel:#6e6e6e;
+  --dim:#8a8a8a;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:#000; color:#fff; overflow:hidden;
+  font-family:ui-monospace,"DejaVu Sans Mono","Liberation Mono",Consolas,monospace;
+  -webkit-font-smoothing:antialiased;
+}
+.screen{position:fixed; inset:0; display:none; flex-direction:column}
+.screen.active{display:flex}
+
+/* ---------- Dell logo splash ---------- */
+#splash{align-items:center; justify-content:center}
+.splash-mark{display:flex; flex-direction:column; align-items:center; gap:2.6vh}
+.dell-logo{width:clamp(110px,13vw,190px); height:auto; display:block}
+.spinner{position:relative; width:26px; height:26px; animation:spin 1.1s linear infinite}
+.spinner i{
+  position:absolute; top:0; left:50%; width:5px; height:5px; margin-left:-2.5px;
+  border-radius:50%; background:#fff; transform-origin:2.5px 13px;
+}
+.spinner i:nth-child(1){transform:rotate(0deg);   opacity:1}
+.spinner i:nth-child(2){transform:rotate(60deg);  opacity:.82}
+.spinner i:nth-child(3){transform:rotate(120deg); opacity:.64}
+.spinner i:nth-child(3){transform:rotate(120deg); opacity:.64}
+.spinner i:nth-child(4){transform:rotate(180deg); opacity:.46}
+.spinner i:nth-child(5){transform:rotate(240deg); opacity:.28}
+.spinner i:nth-child(6){transform:rotate(300deg); opacity:.14}
+@keyframes spin{to{transform:rotate(360deg)}}
+.splash-keys{
+  position:fixed; right:2.6vw; bottom:2.6vh;
+  font-size:1vw; letter-spacing:.04em; color:#6a6a6a;
+}
+
+/* ---------- shared firmware chrome ---------- */
+.bios{padding:3.1vh 3.4vw 0}
+.help{margin:0; color:var(--blue-text); font-size:1.02vw; line-height:1.55; letter-spacing:.01em}
+.status{margin:2.4vh 0 0; color:var(--yellow); font-size:1.12vw; font-weight:700}
+
+.bios-foot{
+  position:fixed; left:0; right:0; bottom:0; height:5.2vh; min-height:34px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 2.2vw; background:var(--bar-blue); color:#fff;
+  font-size:1.02vw; letter-spacing:.02em;
+}
+.setup-foot{gap:1.6vw; justify-content:flex-start; font-size:.86vw}
+
+/* ---------- UEFI boot menu ---------- */
+#menu{padding:3.2vh 3.4vw 0}
+.help{margin:0; color:var(--blue-text); font-size:1.06vw; line-height:1.55}
+.status{margin:2.4vh 0 0; color:var(--yellow); font-size:1.1vw; font-weight:700}
+.sect{margin:2.8vh 0 .5vh; font-size:1.08vw; color:#fff; font-weight:700}
+.item{
+  display:block; width:fit-content; padding:.34vh 1.1vw; margin:0 0 .1vh;
+  font-size:1.08vw; color:#fff; white-space:nowrap; cursor:pointer;
+  border:1px solid transparent;
+}
+.item.sel{background:var(--sel); border-color:#9a9a9a}
+.item.dim{color:var(--dim)}
+
+/* ---------- GRUB ---------- */
+#grub{padding:3vh 3.4vw 0; justify-content:flex-start}
+.grub-head{margin:0 0 3.4vh 1.4vw; font-size:1.16vw; color:#fff}
+.grub-list{display:flex; flex-direction:column; gap:.2vh}
+.grub-item{padding:.4vh 1.2vw; font-size:1.1vw; width:fit-content; cursor:pointer; border:1px solid transparent}
+.grub-item.sel{background:#e8e8e8; color:#000; border-color:#fff}
+.grub-help{margin:4vh 0 0 1.4vw; font-size:.98vw; line-height:1.6; color:#bdbdbd}
+.grub-bar{position:fixed; left:0; right:0; bottom:0; height:4.4vh; min-height:28px; background:#0a0a0a;
+  border-top:1px solid #303030; color:#a8a8a8; font-size:.92vw; display:flex; align-items:center;
+  padding:0 2.2vw}
+
+/* ---------- kernel boot log ---------- */
+#boot{padding:3vh 3vw}
+.boot-log{font-size:.94vw; line-height:1.62; color:#cfcfcf; white-space:pre-wrap}
+.boot-log .ok{color:#5ee08a}
+
+/* ---------- BIOS setup ---------- */
+.setup-head{
+  display:flex; align-items:center; gap:2.4vw; padding:1.6vh 2.4vw;
+  border-bottom:1px solid #3a3a3a; background:#0b0b0b;
+}
+.setup-brand{font-size:1.3vw; font-weight:700; letter-spacing:.04em; color:#fff}
+.setup-tabs{display:flex; gap:.2vw; flex-wrap:wrap}
+.setup-tab{padding:.5vh 1.1vw; font-size:1vw; color:#9a9a9a; cursor:pointer; border:1px solid transparent}
+.setup-tab.active{background:#1f3f7a; color:#fff; border-color:#4a7fd6}
+.setup-body{flex:1; display:flex; gap:2vw; padding:2.4vh 2.4vw; overflow:hidden}
+.setup-items{flex:1 1 58%; display:flex; flex-direction:column; gap:.1vh; overflow:hidden}
+.setup-group{margin:1.6vh 0 .5vh; font-size:1vw; color:#8fb4ff; font-weight:700}
+.setup-row{
+  display:flex; justify-content:space-between; gap:2vw; padding:.62vh 1vw;
+  font-size:1vw; cursor:pointer; border:1px solid transparent;
+}
+.setup-row.sel{background:var(--sel); border-color:#9a9a9a}
+.setup-row .val{color:#fff; white-space:nowrap}
+.setup-row.sel .val{color:#fff}
+.setup-help{
+  flex:0 0 34%; border-left:1px solid #3a3a3a; padding-left:1.6vw;
+  font-size:.94vw; line-height:1.65; color:#c8c8c8;
+}
+.setup-help h3{margin:0 0 .8vh; font-size:1vw; color:#fff; font-weight:700}
+.setup-help .kbd{margin-top:1.4vh; color:#8a8a8a; font-size:.86vw; line-height:1.7}
+
+/* ---------- flash / diagnostics / mebx / mode / device / recovery ---------- */
+#flash, #diag, #mebx, #mode, #device, #recovery{padding:3.2vh 3.4vw 0}
+.flash-body, .diag-body, .mebx-body, .mode-body, .device-body, .recovery-body{
+  margin-top:2.4vh; font-size:1.04vw; line-height:1.75; color:#e6e6e6; overflow:hidden;
+}
+.list-item{display:block; width:fit-content; padding:.3vh 1.1vw; border:1px solid transparent; cursor:pointer}
+.list-item.sel{background:var(--sel); border-color:#9a9a9a}
+.pass{color:#5ee08a}
+.warn{color:#ffcc55}
+.fail{color:#ff6b6b}
+.muted{color:var(--dim)}
+.progress{margin-top:2vh; width:46vw; max-width:620px; height:1.6vh; min-height:14px;
+  border:1px solid #6a6a6a; background:#111}
+.progress > i{display:block; height:100%; width:0; background:#3f6fff; transition:width .25s linear}
+.mebx-input{
+  margin-top:1.2vh; padding:.5vh 1vw; width:24ch; background:#000; color:#fff;
+  border:1px solid #6a6a6a; font:inherit; font-size:1.04vw; letter-spacing:.3em;
+}
+.mebx-input:focus{outline:1px solid #8fb4ff}
+
+/* ---------- live desktop ---------- */
+#desktop{
+  position:fixed; inset:0; display:none; flex-direction:column; background:#05080c; z-index:30;
+}
+#desktop.show{display:flex}
+#desktop .topbar{
+  height:36px; flex:none; display:flex; align-items:center; justify-content:space-between;
+  gap:12px; padding:0 12px; background:#131b26; border-bottom:1px solid #22303f;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:12px; color:#b9c6d5;
+}
+#desktop .topbar .left{display:flex; align-items:center; gap:9px; min-width:0}
+#desktop .topbar .left .dot{width:7px; height:7px; border-radius:50%; background:#3ddc97;
+  box-shadow:0 0 0 3px rgba(61,220,151,.14); flex:none}
+#desktop .topbar .left span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#desktop .topbar .right{display:flex; gap:6px; flex:none}
+#desktop .topbar button{font:inherit; font-size:11.5px; color:#c7d2df; background:#131b26;
+  border:1px solid #22303f; border-radius:6px; padding:5px 9px; cursor:pointer}
+#desktop .topbar button:hover{background:#1a2634}
+#desktop .topbar button.danger:hover{background:#3a1d22; border-color:#6b2b34; color:#ffd9dd}
+#desktop iframe{flex:1; width:100%; border:0; background:#05080c}
+
+body.embed #desktop .topbar{display:none}
+body.embed .splash-keys{display:none}
+
+@media (max-width:900px){
+  .help,.status,.sect,.item,.grub-head,.grub-item,.setup-row,.setup-tab{font-size:12px}
+  .bios-foot{font-size:11px}
+}
