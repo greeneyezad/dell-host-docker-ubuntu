@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dell Precision 16s — Power-On</title>
+<link rel="stylesheet" href="assets/boot.css">
+</head>
+<body>
+
+<!-- ============ 1. Dell POST splash (Dell logo + spinner) ============ -->
+<div id="splash" class="screen active">
+  <div class="splash-mark">
+    <svg viewBox="0 0 200 200" class="dell-logo" role="img" aria-label="Dell">
+      <circle cx="100" cy="100" r="92" fill="none" stroke="#007db8" stroke-width="9"/>
+      <text x="100" y="120" text-anchor="middle" fill="#007db8"
+            font-family="Arial, Helvetica, sans-serif" font-size="45"
+            font-weight="700" letter-spacing="1.5">DELL</text>
+    </svg>
+    <div class="spinner" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+  <div class="splash-keys">F2 Setup&nbsp;&nbsp;&nbsp;F12 Boot Options</div>
+</div>
+
+<!-- ============ 2. Dell UEFI boot menu ============ -->
+<div id="menu" class="screen bios">
+  <p class="help">
+    Use the &uarr;(Up) and &darr;(Down) arrow keys to move the pointer to the<br>
+    desired boot device. Press [Enter] to attempt the boot or ESC to Cancel. (* = Password Required)
+  </p>
+  <p class="status" id="bootStatus">Boot mode is set to: UEFI; Secure Boot: OFF</p>
+  <div id="menuBody" class="menu-body"></div>
+  <div class="bios-foot">
+    <span id="footModel">Precision 16s</span>
+    <span>BIOS Revision 1.19.0</span>
+    <span>Dell</span>
+  </div>
+</div>
+
+<!-- ============ 3. GRUB (Kali Linux) ============ -->
+<div id="grub" class="screen bios">
+  <div class="grub-head">GNU GRUB&nbsp; version 2.12</div>
+  <div id="grubList" class="grub-list"></div>
+  <p class="grub-help">
+    Use the &uarr; and &darr; keys to select which entry is highlighted.<br>
+    Press enter to boot the selected OS, `e' to edit the commands before booting<br>
+    or `c' for a command-line.
+  </p>
+  <div class="grub-bar"></div>
+</div>
+
+<!-- ============ 4. Kernel / init hand-off ============ -->
+<div id="boot" class="screen bios">
+  <div id="bootLog" class="boot-log"></div>
+</div>
+
+<!-- ============ 5. Dell BIOS Setup ============ -->
+<div id="setup" class="screen bios">
+  <div class="setup-head">
+    <span class="setup-brand">Dell</span>
+    <nav id="setupTabs" class="setup-tabs"></nav>
+  </div>
+  <div class="setup-body">
+    <div id="setupItems" class="setup-items"></div>
+    <aside id="setupHelp" class="setup-help"></aside>
+  </div>
+  <div class="bios-foot setup-foot">
+    <span>Esc Exit</span><span>&larr;&rarr; Select Screen</span><span>&uarr;&darr; Select Item</span>
+    <span>Enter Select</span><span>F9 Setup Defaults</span><span>F10 Save and Exit</span>
+  </div>
+</div>
+
+<!-- ============ 6. BIOS Flash Update ============ -->
+<div id="flash" class="screen bios">
+  <p class="help">BIOS Flash Update Utility</p>
+  <p class="status" id="flashStatus">Select the BIOS image to flash, then press [Enter].</p>
+  <div id="flashBody" class="flash-body"></div>
+  <div class="bios-foot">
+    <span>Esc Cancel</span><span>Precision 16s</span><span>BIOS Revision 1.19.0</span><span>Dell</span>
+  </div>
+</div>
+
+<!-- ============ 7. Dell ePSA Diagnostics ============ -->
+<div id="diag" class="screen bios">
+  <p class="help">Dell ePSA Diagnostics &nbsp;v4303.101</p>
+  <p class="status" id="diagStatus">Running pre-boot system assessment…</p>
+  <div id="diagBody" class="diag-body"></div>
+  <div class="bios-foot">
+    <span>Esc Exit</span><span>Precision 16s</span><span>Service Tag PW516260</span><span>Dell</span>
+  </div>
+</div>
+
+<!-- ============ 8. Intel MEBx ============ -->
+<div id="mebx" class="screen bios">
+  <p class="help">Intel(R) Management Engine BIOS Extension v16.1.25.2030</p>
+  <div id="mebxBody" class="mebx-body"></div>
+  <div class="bios-foot">
+    <span>Esc Exit</span><span>Precision 16s</span><span>MEBx 16.1.25.2030</span><span>Dell</span>
+  </div>
+</div>
+
+<!-- ============ 9. Change boot mode ============ -->
+<div id="mode" class="screen bios">
+  <p class="help">Change Boot Mode Settings</p>
+  <p class="status" id="modeStatus"></p>
+  <div id="modeBody" class="mode-body"></div>
+  <div class="bios-foot">
+    <span>Esc Cancel</span><span>Precision 16s</span><span>BIOS Revision 1.19.0</span><span>Dell</span>
+  </div>
+</div>
+
+<!-- ============ 10. Device configuration ============ -->
+<div id="device" class="screen bios">
+  <p class="help">Device Configuration</p>
+  <p class="status">Onboard devices</p>
+  <div id="deviceBody" class="device-body"></div>
+  <div class="bios-foot">
+    <span>Esc Exit</span><span>Precision 16s</span><span>BIOS Revision 1.19.0</span><span>Dell</span>
+  </div>
+</div>
+
+<!-- ============ 11. SupportAssist OS Recovery ============ -->
+<div id="recovery" class="screen bios">
+  <p class="help">Dell SupportAssist OS Recovery</p>
+  <p class="status" id="recoveryStatus">Recovery environment starting…</p>
+  <div id="recoveryBody" class="recovery-body"></div>
+  <div class="bios-foot">
+    <span>Esc Exit</span><span>Precision 16s</span><span>SupportAssist 3.3</span><span>Dell</span>
+  </div>
+</div>
+
+<!-- ============ 12. Live Kali desktop (noVNC) ============ -->
+<div id="desktop">
+  <div class="topbar">
+    <div class="left">
+      <span class="dot"></span>
+      <span>Dell Precision 16s &middot; Kali GNU/Linux Rolling &middot; Native LXC/Docker</span>
+    </div>
+    <div class="right">
+      <button id="restart" type="button" title="Power cycle">Restart</button>
+      <button id="fullscreen" type="button" title="Full screen">Full screen</button>
+      <button id="poweroff" type="button" class="danger" title="Power off">Power off</button>
+    </div>
+  </div>
+  <iframe id="vnc" title="Kali GNU/Linux desktop"
+          allow="clipboard-read; clipboard-write; fullscreen"></iframe>
+</div>
+
+<script src="assets/boot.js"></script>
+</body>
+</html>
