@@ -20,9 +20,18 @@
     <div class="spinner" aria-hidden="true">
       <i></i><i></i><i></i><i></i><i></i><i></i>
     </div>
+    <div class="post-progress"><i id="postBar"></i></div>
+    <p class="post-msg" id="postMsg">Power-on self test&hellip;</p>
   </div>
-  <div class="splash-keys">F2 Setup&nbsp;&nbsp;&nbsp;F12 Boot Options</div>
+  <div class="splash-keys">
+    <button type="button" class="kbtn" data-key="F2">F2 Setup</button>
+    <button type="button" class="kbtn" data-key="F12">F12 Boot Options</button>
+  </div>
+  <div class="splash-foot">Precision 16s &nbsp;&middot;&nbsp; BIOS Revision 1.19.0</div>
 </div>
+
+<!-- ============ firmware stage transition (black hand-off) ============ -->
+<div id="fade"><p id="fadeMsg"></p></div>
 
 <!-- ============ 2. Dell UEFI boot menu ============ -->
 <div id="menu" class="screen bios">

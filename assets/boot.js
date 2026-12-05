@@ -73,42 +73,117 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * 1. Dell POST splash
+   * 1. Dell POST splash — the real POST stages, then the stage hand-off
    * ------------------------------------------------------------------ */
-  var splashTimer = setTimeout(function () { openMenu(); }, SPLASH_MS);
+  var splashEl = document.getElementById('splash');
+  var postMsg = document.getElementById('postMsg');
+  var postBar = document.getElementById('postBar');
+  var fadeEl = document.getElementById('fade');
+  var fadeMsg = document.getElementById('fadeMsg');
+  var postTimers = [];
 
-  function skipSplash() {
-    if (current !== 'splash') return;
-    clearTimeout(splashTimer);
-    openMenu();
+  var POST_STAGES = [
+    { at: 600,  pct: 8,   msg: 'Initializing Intel(R) Core(TM) Ultra 5 336H' },
+    { at: 1800, pct: 26,  msg: 'Memory Initializing\u2026  32768 MB OK' },
+    { at: 3300, pct: 46,  msg: 'Detecting drives\u2026  NVMe0: 512 GB PCIe Gen4x4' },
+    { at: 4800, pct: 64,  msg: 'Initializing onboard NIC\u2026' },
+    { at: 6400, pct: 82,  msg: 'Enumerating USB devices\u2026' },
+    { at: 7800, pct: 100, msg: 'POST complete' }
+  ];
+
+  /* The panel lights up a beat after power-on, as on the real machine. */
+  postTimers.push(setTimeout(function () { splashEl.classList.add('lit'); }, 260));
+  POST_STAGES.forEach(function (stage) {
+    postTimers.push(setTimeout(function () {
+      if (current !== 'splash') return;
+      postMsg.textContent = stage.msg;
+      postBar.style.width = stage.pct + '%';
+    }, stage.at));
+  });
+  postTimers.push(setTimeout(openMenu, SPLASH_MS));
+
+  function stopPost() {
+    postTimers.forEach(function (t) { clearTimeout(t); });
+    postTimers = [];
   }
+
+  /* Black hand-off between firmware stages, exactly like the real machine. */
+  function fadeTo(message, done) {
+    fadeMsg.textContent = message;
+    fadeEl.classList.add('show');
+    setTimeout(function () {
+      fadeEl.classList.remove('show');
+      done();
+    }, 620);
+  }
+
+  /* F2 opens Setup, F12 the one-time boot menu; both work from the keyboard
+     and from the on-screen key hints (needed when the page is embedded). */
+  function postKey(key) {
+    if (current !== 'splash') return;
+    stopPost();
+    if (key === 'F2') fadeTo('Entering BIOS Setup\u2026', function () { openSetup('Main'); });
+    else if (key === 'F12') fadeTo('Entering one-time boot menu\u2026', openMenu);
+    else fadeTo('Booting from Hard Drive\u2026', openMenu);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.kbtn'), function (btn) {
+    btn.addEventListener('click', function () { postKey(btn.getAttribute('data-key')); });
+  });
+
+  /* Inside the host page this screen runs in an iframe: take focus so the
+     firmware keys reach this document. */
+  function grabFocus() { try { window.focus(); } catch (e) { /* ignore */ } }
+  grabFocus();
+  document.addEventListener('mousedown', grabFocus);
 
   /* ------------------------------------------------------------------ *
    * 2. UEFI boot menu
    * ------------------------------------------------------------------ */
-  var MENU = [
-    { section: 'UEFI BOOT:' },
-    { label: 'Kali Linux', act: openGrub },
-    { label: 'Onboard NIC(IPV4)', act: function () { pxeBoot('IPV4'); } },
-    { label: 'Onboard NIC(IPV6)', act: function () { pxeBoot('IPV6'); } },
-    { section: 'OTHER OPTIONS:' },
-    { label: 'BIOS Setup', act: function () { openSetup('Main'); } },
-    { label: 'Device Configuration', act: openDevice },
-    { label: 'BIOS Flash Update', act: openFlash },
-    { label: 'Diagnostics', act: openDiag },
-    { label: 'SupportAssist OS Recovery', act: openRecovery },
-    { label: 'Intel(R) Management Engine BIOS Extension (MEBx)', act: openMebx },
-    { label: 'Change Boot Mode Settings', act: openMode },
-    { label: 'Exit Boot Menu and Continue', act: openGrub }
-  ];
+  /* The one-time menu mirrors a real Precision 16s: the boot list follows the
+     Setup switches (boot mode, USB and NIC boot), then the firmware utilities. */
+  function buildMenu() {
+    var list = [];
+    if (bios.bootMode === 'Legacy') {
+      list.push({ section: 'LEGACY BOOT:' });
+      list.push({ label: 'Hard Drive', act: openGrub });
+      list.push({ label: 'CD/DVD/CD-RW Drive', act: function () { noBootMedia('CD/DVD/CD-RW Drive'); } });
+      if (bios.nicBoot) {
+        list.push({ label: 'Onboard NIC(IPV4)', act: function () { pxeBoot('IPV4'); } });
+        list.push({ label: 'Onboard NIC(IPV6)', act: function () { pxeBoot('IPV6'); } });
+      }
+    } else {
+      list.push({ section: 'UEFI BOOT:' });
+      list.push({ label: 'Kali Linux', act: openGrub });
+      if (bios.usbBoot) {
+        list.push({ label: 'UEFI: KINGSTON DataTraveler 3.0 PMAP, Partition 1', act: bootLiveUsb });
+      }
+      if (bios.nicBoot) {
+        list.push({ label: 'Onboard NIC(IPV4)', act: function () { pxeBoot('IPV4'); } });
+        list.push({ label: 'Onboard NIC(IPV6)', act: function () { pxeBoot('IPV6'); } });
+      }
+      list.push({ label: 'UEFI HTTPs Boot', act: httpsBoot });
+    }
+    list.push({ section: 'OTHER OPTIONS:' });
+    list.push({ label: 'BIOS Setup', act: function () { openSetup('Main'); } });
+    list.push({ label: 'Device Configuration', act: openDevice });
+    list.push({ label: 'BIOS Flash Update', act: openFlash });
+    list.push({ label: 'Diagnostics', act: openDiag });
+    list.push({ label: 'SupportAssist OS Recovery', act: openRecovery });
+    list.push({ label: 'Intel(R) Management Engine BIOS Extension (MEBx)', act: openMebx });
+    list.push({ label: 'Change Boot Mode Settings', act: openMode });
+    list.push({ label: 'Exit Boot Menu and Continue', act: openGrub });
+    return list;
+  }
   var menuSel = 0;
   var menuItems = [];
 
   function renderMenu() {
     var body = document.getElementById('menuBody');
+    var entries = buildMenu();
     body.innerHTML = '';
     menuItems = [];
-    MENU.forEach(function (entry) {
+    entries.forEach(function (entry) {
       if (entry.section) {
         var h = document.createElement('p');
         h.className = 'sect';
@@ -124,6 +199,7 @@
       d.addEventListener('click', function () { menuSel = idx; paintMenu(); entry.act(); });
       body.appendChild(d);
     });
+    if (menuSel >= menuItems.length) menuSel = 0;
     paintMenu();
   }
 
@@ -195,12 +271,20 @@
     'kali: starting display server on :1 (1920x1200)'
   ];
 
-  function bootKernel(recovery, memtest) {
+  var USB_LOG = [
+    'usb 2-1: new SuperSpeed USB device number 2 using xhci_hcd',
+    'usb-storage 2-1:1.0: USB Mass Storage device detected',
+    'sd 2:0:0:0: [sdb] Attached SCSI removable disk',
+    'Command line: BOOT_IMAGE=/live/vmlinuz boot=live components live-media=/dev/sdb1'
+  ];
+
+  function bootKernel(recovery, memtest, usb) {
     show('boot');
     busy = true;
     var log = document.getElementById('bootLog');
     log.innerHTML = '';
-    var lines = memtest ? ['memtest86+ v7.20  |  Pass 0%', 'Testing 32768M', 'Pass 100%: no errors found'] : KERNEL_LOG;
+    var lines = memtest ? ['memtest86+ v7.20  |  Pass 0%', 'Testing 32768M', 'Pass 100%: no errors found']
+      : (usb ? USB_LOG.concat(KERNEL_LOG) : KERNEL_LOG);
     if (recovery) lines = lines.concat(['systemd[1]: Starting rescue shell...', 'Give root password for maintenance']);
 
     var i = 0;
@@ -231,31 +315,61 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * PXE (network) boot — real firmware behaviour when nothing is served
+   * Boot attempts that fail or leave the firmware, as on the real machine
    * ------------------------------------------------------------------ */
-  function pxeBoot(version) {
+  function consoleRun(lines, interval, done) {
     show('boot');
     busy = true;
     var log = document.getElementById('bootLog');
     log.innerHTML = '';
-    var lines = [
-      'CLIENT MAC ADDR: 4C D7 17 8A 21 6E  GUID: 4C4C4544-0050-3510-8047-B7C04F313233',
-      'DHCP (' + version + ')..... 192.168.1.24/255.255.255.0',
-      'PXE-E51: No DHCP or proxyDHCP offers were received.',
-      'PXE-M0F: Exiting Intel Boot Agent.'
-    ];
     var i = 0;
     var tick = setInterval(function () {
       if (i >= lines.length) {
         clearInterval(tick);
         busy = false;
-        setTimeout(openMenu, 1400);
+        if (done) setTimeout(done, 1200);
         return;
       }
       var d = document.createElement('div');
       d.textContent = lines[i++];
       log.appendChild(d);
-    }, 700);
+    }, interval);
+  }
+
+  /* PXE (network) boot — real firmware behaviour when nothing is served. */
+  function pxeBoot(version) {
+    consoleRun([
+      'CLIENT MAC ADDR: 4C D7 17 8A 21 6E  GUID: 4C4C4544-0050-3510-8047-B7C04F313233',
+      'DHCP (' + version + ')..... 192.168.1.24/255.255.255.0',
+      'PXE-E51: No DHCP or proxyDHCP offers were received.',
+      'PXE-M0F: Exiting Intel Boot Agent.'
+    ], 700, openMenu);
+  }
+
+  /* UEFI HTTPs Boot — the modern Precision entry, no server configured here. */
+  function httpsBoot() {
+    consoleRun([
+      'HTTPs Boot: initializing network stack\u2026',
+      'HTTPs Boot: DHCP address 192.168.1.24/255.255.255.0',
+      'HTTPs Boot: contacting the configured boot URI\u2026',
+      'HTTPs Boot: no boot image returned by the server.',
+      'HTTPs Boot failed. Returning to the boot menu.'
+    ], 650, openMenu);
+  }
+
+  function noBootMedia(device) {
+    consoleRun([
+      'Looking for bootable media in ' + device + '\u2026',
+      'No bootable device found.',
+      'Returning to the boot menu.'
+    ], 600, openMenu);
+  }
+
+  /* The Kali live USB attached to the machine boots its own live system. */
+  function bootLiveUsb() {
+    fadeTo('Booting UEFI: KINGSTON DataTraveler 3.0\u2026', function () {
+      bootKernel(false, false, true);
+    });
   }
 
   /* ------------------------------------------------------------------ *
@@ -565,6 +679,7 @@
       { name: 'Processor', run: function () { return (info.cpu || 'Intel(R) Core(TM) Ultra 5 336H') + ' · ' + (info.cores || navigator.hardwareConcurrency) + ' threads'; } },
       { name: 'Memory', run: function () { return info.mem_mb ? Math.round(info.mem_mb / 1024) + ' GB reported' : (navigator.deviceMemory || 8) + ' GB available'; } },
       { name: 'Storage', run: function () { return info.disk ? info.disk + ' root filesystem' : 'storage not reported'; } },
+      { name: 'Storage (C:)', run: function () { return info.c_drive ? info.c_drive + ' (C:) drive' : 'C: drive not reported'; } },
       { name: 'Display', run: function () { return screen.width + 'x' + screen.height + ' @' + (window.devicePixelRatio || 1) + 'x'; } },
       { name: 'Operating System', run: function () { return (info.os || 'Kali GNU/Linux Rolling') + ' · ' + (info.kernel || 'linux'); } },
       { name: 'Audio', run: function () { return (window.AudioContext || window.webkitAudioContext) ? 'audio device present' : 'not available'; } },
@@ -721,9 +836,10 @@
     var k = e.key;
 
     if (current === 'splash') {
-      if (k === 'F12' || k === 'Enter' || k === ' ') { e.preventDefault(); skipSplash(); }
-      else if (k === 'F2') { e.preventDefault(); clearTimeout(splashTimer); openSetup('Main'); }
-      else if (k === 'Escape') { e.preventDefault(); skipSplash(); }
+      if (k === 'F2' || k === 'F12' || k === 'Enter' || k === ' ' || k === 'Escape') {
+        e.preventDefault();
+        postKey(k === 'F2' ? 'F2' : k === 'F12' ? 'F12' : 'Enter');
+      }
       return;
     }
 
