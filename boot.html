@@ -140,21 +140,30 @@
   </div>
 </div>
 
-<!-- ============ 12. Live Kali desktop (noVNC) ============ -->
+<!-- ============ 12. Live Kali desktop (noVNC), Hyper-V enhanced session chrome ============ -->
 <div id="desktop">
-  <div class="topbar">
-    <div class="left">
-      <span class="dot"></span>
-      <span>Dell Precision 16s &middot; Kali GNU/Linux Rolling &middot; Native LXC/Docker</span>
+  <div class="vm-window">
+    <div class="vm-title">
+      <span class="vm-mark" aria-hidden="true"></span>
+      <span class="vm-name">Dell Precision 16s</span>
+      <span class="vm-kind">Virtual Machine Connection</span>
+      <span class="vm-badge">Enhanced session</span>
+      <div class="vm-winctl">
+        <button id="fullscreen" type="button" title="Full screen" aria-label="Full screen">&#9633;</button>
+        <button id="poweroff" type="button" class="vm-close" title="Close" aria-label="Close">&#10005;</button>
+      </div>
     </div>
-    <div class="right">
-      <button id="restart" type="button" title="Power cycle">Restart</button>
-      <button id="fullscreen" type="button" title="Full screen">Full screen</button>
-      <button id="poweroff" type="button" class="danger" title="Power off">Power off</button>
+    <div class="vm-toolbar">
+      <button id="restart" type="button" title="Restart the machine">Restart</button>
+      <span class="vm-tool">Enhanced session &middot; 1920 &times; 1200 &middot; 32-bit colour &middot; clipboard and drives redirected</span>
+    </div>
+    <iframe id="vnc" title="Kali GNU/Linux desktop"
+            allow="clipboard-read; clipboard-write; fullscreen"></iframe>
+    <div class="vm-status">
+      <span>Kali GNU/Linux Rolling &middot; native LXC/Docker &middot; no QEMU</span>
+      <span class="vm-link"><i class="vm-led"></i> Connected</span>
     </div>
   </div>
-  <iframe id="vnc" title="Kali GNU/Linux desktop"
-          allow="clipboard-read; clipboard-write; fullscreen"></iframe>
 </div>
 
 <script src="assets/boot.js"></script>

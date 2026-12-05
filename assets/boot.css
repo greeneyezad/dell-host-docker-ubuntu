@@ -42,8 +42,10 @@ body{
 .post-progress{width:clamp(140px,15vw,230px); height:3px; background:#1b1b1b; overflow:hidden}
 .post-progress > i{display:block; height:100%; width:0; background:#007db8; transition:width .45s linear}
 .post-msg{margin:0; min-height:1.3em; font-size:.92vw; color:#6f6f6f; letter-spacing:.03em; text-align:center}
+/* Real Dell POST puts the two key hints together at the bottom centre. */
 .splash-keys{
-  position:fixed; right:2.6vw; bottom:2.6vh; display:flex; gap:1.8vw;
+  position:fixed; left:50%; transform:translateX(-50%); bottom:2.4vh;
+  display:flex; gap:2.6vw;
   font-size:1vw; letter-spacing:.04em; color:#6a6a6a;
 }
 .kbtn{
@@ -152,29 +154,58 @@ body{
 }
 .mebx-input:focus{outline:1px solid #8fb4ff}
 
-/* ---------- live desktop ---------- */
-#desktop{
-  position:fixed; inset:0; display:none; flex-direction:column; background:#05080c; z-index:30;
+/* ---------- live desktop: Hyper-V VMConnect enhanced-session chrome ---------- */
+#desktop{position:fixed; inset:0; display:none; background:#0a0a0a; z-index:30}
+#desktop.show{display:block}
+.vm-window{
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  background:#1b1b1b; color:#e6e6e6;
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
 }
-#desktop.show{display:flex}
-#desktop .topbar{
-  height:36px; flex:none; display:flex; align-items:center; justify-content:space-between;
-  gap:12px; padding:0 12px; background:#131b26; border-bottom:1px solid #22303f;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size:12px; color:#b9c6d5;
+.vm-title{
+  flex:none; height:34px; display:flex; align-items:center; gap:10px;
+  padding:0 8px 0 12px; background:#1f1f1f; border-bottom:1px solid #303030;
+  font-size:12.5px;
 }
-#desktop .topbar .left{display:flex; align-items:center; gap:9px; min-width:0}
-#desktop .topbar .left .dot{width:7px; height:7px; border-radius:50%; background:#3ddc97;
-  box-shadow:0 0 0 3px rgba(61,220,151,.14); flex:none}
-#desktop .topbar .left span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-#desktop .topbar .right{display:flex; gap:6px; flex:none}
-#desktop .topbar button{font:inherit; font-size:11.5px; color:#c7d2df; background:#131b26;
-  border:1px solid #22303f; border-radius:6px; padding:5px 9px; cursor:pointer}
-#desktop .topbar button:hover{background:#1a2634}
-#desktop .topbar button.danger:hover{background:#3a1d22; border-color:#6b2b34; color:#ffd9dd}
+.vm-mark{
+  width:13px; height:13px; border-radius:2px; background:#0b6cbf; flex:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+}
+.vm-name{font-weight:600}
+.vm-kind{color:#9a9a9a}
+.vm-badge{
+  font-size:11px; color:#cfe6ff; background:#123a5e; border:1px solid #1d5c92;
+  border-radius:9px; padding:1px 8px;
+}
+.vm-winctl{margin-left:auto; display:flex; gap:2px}
+.vm-winctl button{
+  width:34px; height:26px; border:0; background:transparent; color:#d8d8d8;
+  font-size:12px; line-height:1; cursor:pointer; border-radius:3px;
+}
+.vm-winctl button:hover{background:#333}
+.vm-winctl button.vm-close:hover{background:#c42b1c; color:#fff}
+.vm-toolbar{
+  flex:none; display:flex; align-items:center; gap:6px; padding:5px 10px;
+  background:#2a2a2a; border-bottom:1px solid #3a3a3a; font-size:11.5px;
+}
+.vm-toolbar button{
+  font:inherit; font-size:11.5px; color:#e2e2e2; background:#3a3a3a;
+  border:1px solid #4a4a4a; border-radius:3px; padding:3px 10px; cursor:pointer;
+}
+.vm-toolbar button:hover{background:#474747}
+.vm-tool{color:#9a9a9a; margin-left:8px}
 #desktop iframe{flex:1; width:100%; border:0; background:#05080c}
+.vm-status{
+  flex:none; height:24px; display:flex; align-items:center; justify-content:space-between;
+  padding:0 12px; background:#1f1f1f; border-top:1px solid #303030;
+  font-size:11.5px; color:#a8a8a8;
+}
+.vm-link{display:flex; align-items:center; gap:7px; color:#9ad6b0}
+.vm-led{width:7px; height:7px; border-radius:50%; background:#3ddc97; flex:none}
 
-body.embed #desktop .topbar{display:none}
+body.embed .vm-title,
+body.embed .vm-toolbar,
+body.embed .vm-status{display:none}
 
 @media (max-width:900px){
   .help,.status,.sect,.item,.grub-head,.grub-item,.setup-row,.setup-tab{font-size:12px}

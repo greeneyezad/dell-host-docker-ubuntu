@@ -108,13 +108,13 @@
   }
 
   /* Black hand-off between firmware stages, exactly like the real machine. */
-  function fadeTo(message, done) {
-    fadeMsg.textContent = message;
+  function fadeTo(message, done, ms) {
+    fadeMsg.textContent = message || '';
     fadeEl.classList.add('show');
     setTimeout(function () {
       fadeEl.classList.remove('show');
       done();
-    }, 620);
+    }, ms || 620);
   }
 
   /* F2 opens Setup, F12 the one-time boot menu; both work from the keyboard
@@ -122,9 +122,9 @@
   function postKey(key) {
     if (current !== 'splash') return;
     stopPost();
-    if (key === 'F2') fadeTo('Entering BIOS Setup\u2026', function () { openSetup('Main'); });
-    else if (key === 'F12') fadeTo('Entering one-time boot menu\u2026', openMenu);
-    else fadeTo('Booting from Hard Drive\u2026', openMenu);
+    if (key === 'F2') fadeTo('Entering BIOS Setup\u2026', function () { openSetup('Main'); }, 500);
+    else if (key === 'F12') fadeTo('', openMenu, 220);   /* the firmware cuts straight to the menu */
+    else fadeTo('Booting from Hard Drive\u2026', openMenu, 500);
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('.kbtn'), function (btn) {
@@ -400,6 +400,7 @@
         { type: 'info', label: 'Processor Type', value: info.cpu || 'Intel(R) Core(TM) Ultra 5 336H', help: 'Processor detected at POST.' },
         { type: 'info', label: 'Processor Cores', value: String(info.cores || 12), help: 'Logical processors available to the operating system.' },
         { type: 'info', label: 'Processor Speed', value: '4.60 GHz', help: 'Maximum turbo frequency.' },
+        { type: 'info', label: 'Graphics', value: info.gpus || '4 x 1 GB (NVIDIA, AMD, Intel, Vulkan)', help: 'Four 1 GB GPUs scheduled in parallel to maximise workloads.' },
         { type: 'info', label: 'Memory Installed', value: mem, help: 'LPCAMM2 module, reported by the memory controller.' },
         { type: 'info', label: 'Memory Speed', value: '8533 MT/s', help: 'LPDDR5X transfer rate.' },
         { type: 'info', label: 'Kernel', value: info.kernel || '6.12.38+kali-amd64', help: 'Running kernel of the installed operating system.' },
@@ -680,6 +681,7 @@
       { name: 'Memory', run: function () { return info.mem_mb ? Math.round(info.mem_mb / 1024) + ' GB reported' : (navigator.deviceMemory || 8) + ' GB available'; } },
       { name: 'Storage', run: function () { return info.disk ? info.disk + ' root filesystem' : 'storage not reported'; } },
       { name: 'Storage (C:)', run: function () { return info.c_drive ? info.c_drive + ' (C:) drive' : 'C: drive not reported'; } },
+      { name: 'Graphics', run: function () { return info.gpus || '4 x 1 GB GPUs in parallel'; } },
       { name: 'Display', run: function () { return screen.width + 'x' + screen.height + ' @' + (window.devicePixelRatio || 1) + 'x'; } },
       { name: 'Operating System', run: function () { return (info.os || 'Kali GNU/Linux Rolling') + ' · ' + (info.kernel || 'linux'); } },
       { name: 'Audio', run: function () { return (window.AudioContext || window.webkitAudioContext) ? 'audio device present' : 'not available'; } },

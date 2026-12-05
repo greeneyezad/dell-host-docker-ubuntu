@@ -69,7 +69,7 @@
         <dt>Memory</dt><dd>32 GB LPCAMM2, up to 8533 MT/s LPDDR5X</dd>
         <dt>Storage</dt><dd>512 GB NVMe SSD, Gen4x4 TLC</dd>
         <dt>Display</dt><dd>16&quot; WUXGA 1920×1200 (16:10), 400 nits</dd>
-        <dt>Graphics</dt><dd>Intel integrated graphics</dd>
+        <dt>Graphics</dt><dd>4 GB total &middot; 1 GB NVIDIA (driver 5.80) + 1 GB AMD Radeon + 1 GB Intel integrated + 1 GB Vulkan, all four running workloads in parallel</dd>
         <dt>Wireless</dt><dd>Wi-Fi 7 BE211 · Bluetooth 6.0</dd>
         <dt>Battery</dt><dd>70 Wh, 3-cell, ExpressCharge</dd>
         <dt>Chassis</dt><dd>Aluminum · 1.9 kg (4.2 lb)</dd>
@@ -115,5 +115,17 @@
 </div>
 
 <!-- The boot screen and live noVNC desktop are served same-origin from boot.html. -->
+<script>
+  // Forward the firmware keys to the embedded boot screen, so F2/F12 open the
+  // firmware utilities even while this page holds the keyboard focus.
+  window.addEventListener('keydown', function (e) {
+    if (e.key !== 'F2' && e.key !== 'F12') return;
+    var frame = document.getElementById('desktopFrame');
+    if (!frame || !frame.contentWindow) return;
+    e.preventDefault();
+    frame.contentDocument.dispatchEvent(
+      new frame.contentWindow.KeyboardEvent('keydown', { key: e.key, bubbles: true }));
+  });
+</script>
 </body>
 </html>
