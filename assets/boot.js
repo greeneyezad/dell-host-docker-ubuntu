@@ -31,7 +31,7 @@
     fastboot: 'Thorough',
     usbBoot: true,
     nicBoot: true,
-    bootOrder: ['Kali Linux', 'Onboard NIC(IPV4)', 'Onboard NIC(IPV6)']
+    bootOrder: ['Windows Boot Manager', 'Kali GNU/Linux (512 GB USB card)', 'Onboard NIC(IPV4)']
   };
 
   var bios = readBios();
@@ -57,7 +57,7 @@
   /* ------------------------------------------------------------------ *
    * Screen plumbing
    * ------------------------------------------------------------------ */
-  var IDS = ['splash', 'menu', 'grub', 'boot', 'setup', 'flash', 'diag', 'mebx', 'mode', 'device', 'recovery'];
+  var IDS = ['splash', 'menu', 'grub', 'boot', 'setup', 'flash', 'diag', 'mebx', 'mode', 'device', 'recovery', 'win11'];
   var screens = {};
   IDS.forEach(function (id) { screens[id] = document.getElementById(id); });
   var desktop = document.getElementById('desktop');
@@ -164,7 +164,8 @@
       }
     } else {
       list.push({ section: 'UEFI BOOT:' });
-      list.push({ label: 'Kali Linux', act: openGrub });
+      list.push({ label: 'Windows Boot Manager', act: bootWindows });
+      list.push({ label: 'Kali GNU/Linux (512 GB USB card)', act: openGrub });
       if (bios.usbBoot) {
         list.push({ label: 'UEFI: KINGSTON DataTraveler 3.0 PMAP, Partition 1', act: bootLiveUsb });
       }
@@ -233,6 +234,7 @@
    * ------------------------------------------------------------------ */
   var GRUB_MAIN = [
     { label: 'Kali GNU/Linux', act: function () { bootKernel(false); } },
+    { label: 'Windows Boot Manager (Windows 11 Pro)', act: bootWindows },
     { label: 'Advanced options for Kali GNU/Linux', act: function () { grubList(GRUB_ADV); } },
     { label: 'Memory test (memtest86+, serial console 115200)', act: function () { bootKernel(false, true); } }
   ];
@@ -275,7 +277,7 @@
     'x86/fpu: Supporting XSAVE feature 0x200: \'AVX-512 Mask Registers\'',
     'pci 0000:00:02.0: [8086:7d51] Intel(R) Arc(TM) Graphics',
     'nvme nvme0: 512GB NVMe Gen4x4, 4/0/0 default/read/poll queues',
-    'systemd[1]: Detected virtualization docker.',
+    'sd 1:0:0:0: [sdb] 1000215216 512-byte logical blocks: (512 GB / 477 GiB) USB card',
     'systemd[1]: Reached target Graphical Interface.',
     'kali: Kali GNU/Linux Rolling 2026.3 — tty1',
     'kali: starting display server on :1 (1920x1200)'
@@ -323,6 +325,50 @@
     var frame = document.getElementById('vnc');
     if (!frame.src) frame.src = VNC_URL;
   }
+
+  /* ------------------------------------------------------------------ *
+   * Windows 11 Pro (Windows Boot Manager)
+   * ------------------------------------------------------------------ */
+  var winTimers = [];
+
+  function bootWindows() {
+    show('win11');
+    var bootEl = document.getElementById('winBoot');
+    var deskEl = document.getElementById('winDesk');
+    var msg = document.getElementById('winBootMsg');
+    winTimers.forEach(function (t) { clearTimeout(t); });
+    winTimers = [];
+    document.getElementById('winMenu').classList.remove('show');
+    bootEl.classList.add('show');
+    deskEl.classList.remove('show');
+    msg.textContent = 'Windows is starting\u2026';
+    winTimers.push(setTimeout(function () {
+      if (current === 'win11') msg.textContent = 'Starting Windows 11 Pro\u2026';
+    }, 1400));
+    winTimers.push(setTimeout(function () {
+      if (current !== 'win11') return;
+      bootEl.classList.remove('show');
+      deskEl.classList.add('show');
+      tickClock();
+    }, 3000));
+  }
+
+  /* Power button / Start menu entry: back to the Dell boot menu. */
+  function winBackToMenu() {
+    winTimers.forEach(function (t) { clearTimeout(t); });
+    winTimers = [];
+    document.getElementById('winMenu').classList.remove('show');
+    openMenu();
+  }
+
+  function tickClock() {
+    var el = document.getElementById('winClock');
+    if (!el) return;
+    var now = new Date();
+    el.textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) +
+      '   ' + now.toLocaleDateString('en-US', { month: 'numeric', day: 'numeric', year: 'numeric' });
+  }
+  setInterval(tickClock, 30000);
 
   /* ------------------------------------------------------------------ *
    * Boot attempts that fail or leave the firmware, as on the real machine
@@ -825,6 +871,7 @@
     var items = [
       { label: 'Repair Kali GNU/Linux installation', run: function () { bootKernel(true); } },
       { label: 'Run ePSA hardware diagnostics', run: openDiag },
+      { label: 'Boot Windows 11 Pro', run: bootWindows },
       { label: 'Boot Kali GNU/Linux', run: openGrub },
       { label: 'Exit to boot menu', run: function () { show('menu'); paintMenu(); } }
     ];
@@ -883,6 +930,14 @@
         e.preventDefault();
         show('menu');
         paintMenu();
+      }
+      return;
+    }
+
+    if (current === 'win11') {
+      if (k === 'Escape') {
+        e.preventDefault();
+        winBackToMenu();
       }
       return;
     }
@@ -990,6 +1045,18 @@
   });
   document.getElementById('poweroff').addEventListener('click', function () {
     location.href = 'dell_precision_16s_simulator%20(1).html';
+  });
+
+  document.getElementById('winStart').addEventListener('click', function (e) {
+    e.stopPropagation();
+    document.getElementById('winMenu').classList.toggle('show');
+  });
+  document.getElementById('winMenu').addEventListener('click', function (e) { e.stopPropagation(); });
+  document.getElementById('winDesk').addEventListener('click', function () {
+    document.getElementById('winMenu').classList.remove('show');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-win-power]'), function (el) {
+    el.addEventListener('click', function (e) { e.stopPropagation(); winBackToMenu(); });
   });
 
   renderMenu();

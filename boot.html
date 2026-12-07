@@ -140,14 +140,74 @@
   </div>
 </div>
 
-<!-- ============ 12. Live Kali desktop (noVNC), Hyper-V enhanced session chrome ============ -->
+<!-- ============ 12. Windows 11 Pro (Windows Boot Manager) ============ -->
+<div id="win11" class="screen">
+  <div id="winBoot" class="win-boot show">
+    <svg class="win-logo" viewBox="0 0 90 90" aria-hidden="true">
+      <rect x="2" y="2" width="40" height="40" rx="1"></rect>
+      <rect x="48" y="2" width="40" height="40" rx="1"></rect>
+      <rect x="2" y="48" width="40" height="40" rx="1"></rect>
+      <rect x="48" y="48" width="40" height="40" rx="1"></rect>
+    </svg>
+    <div class="win-spin" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p id="winBootMsg">Windows is starting&hellip;</p>
+  </div>
+
+  <div id="winDesk" class="win-desk">
+    <div class="win-deskicons">
+      <button type="button" class="win-dicon"><span class="win-dicon-art win-bin"></span>Recycle Bin</button>
+      <button type="button" class="win-dicon"><span class="win-dicon-art win-pc"></span>This PC</button>
+    </div>
+
+    <div id="winMenu" class="win-menu">
+      <div class="win-menu-head">
+        <span>Windows 11 Pro</span>
+        <span class="win-menu-sub">Dell Precision 16s</span>
+      </div>
+      <div class="win-tiles">
+        <button type="button" class="win-tile"><span class="win-tile-ico">&#9881;</span>Settings</button>
+        <button type="button" class="win-tile"><span class="win-tile-ico tile-files">F</span>File Explorer</button>
+        <button type="button" class="win-tile"><span class="win-tile-ico tile-term">&gt;_</span>Terminal</button>
+        <button type="button" class="win-tile"><span class="win-tile-ico tile-edge">e</span>Edge</button>
+        <button type="button" class="win-tile"><span class="win-tile-ico tile-photos">&#9635;</span>Photos</button>
+        <button type="button" class="win-tile"><span class="win-tile-ico tile-store">&#9783;</span>Store</button>
+      </div>
+      <div class="win-menu-foot">
+        <span class="win-user"><span class="win-avatar">C</span>Cody</span>
+        <button type="button" class="win-restart" data-win-power>Restart to the Dell boot menu</button>
+      </div>
+    </div>
+
+    <div class="win-taskbar">
+      <button id="winStart" type="button" class="win-start" aria-label="Start">
+        <svg viewBox="0 0 90 90" aria-hidden="true">
+          <rect x="2" y="2" width="40" height="40" rx="1"></rect>
+          <rect x="48" y="2" width="40" height="40" rx="1"></rect>
+          <rect x="2" y="48" width="40" height="40" rx="1"></rect>
+          <rect x="48" y="48" width="40" height="40" rx="1"></rect>
+        </svg>
+      </button>
+      <button type="button" class="win-app" title="Search" aria-label="Search">&#9906;</button>
+      <button type="button" class="win-app" title="File Explorer" aria-label="File Explorer">&#9636;</button>
+      <button type="button" class="win-app" title="Terminal" aria-label="Terminal">&gt;_</button>
+      <button type="button" class="win-app" title="Microsoft Edge" aria-label="Microsoft Edge">e</button>
+      <span class="win-tray">
+        <span id="winClock">11:15 AM</span>
+        <button type="button" class="win-power" data-win-power
+                title="Restart to the Dell boot menu" aria-label="Restart to the Dell boot menu">&#9211;</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 13. Live Kali desktop (noVNC), booted from the 512 GB USB card ============ -->
 <div id="desktop">
   <div class="vm-window">
     <div class="vm-title">
       <span class="vm-mark" aria-hidden="true"></span>
       <span class="vm-name">Dell Precision 16s</span>
-      <span class="vm-kind">Virtual Machine Connection</span>
-      <span class="vm-badge">Enhanced session</span>
+      <span class="vm-kind">Kali GNU/Linux Rolling</span>
+      <span class="vm-badge">Live</span>
       <div class="vm-winctl">
         <button id="fullscreen" type="button" title="Full screen" aria-label="Full screen">&#9633;</button>
         <button id="poweroff" type="button" class="vm-close" title="Close" aria-label="Close">&#10005;</button>
@@ -155,12 +215,12 @@
     </div>
     <div class="vm-toolbar">
       <button id="restart" type="button" title="Restart the machine">Restart</button>
-      <span class="vm-tool">Enhanced session &middot; 1920 &times; 1200 &middot; 32-bit colour &middot; clipboard and drives redirected</span>
+      <span class="vm-tool">1920 &times; 1200 &middot; 32-bit colour &middot; booted from the 512 GB USB card</span>
     </div>
     <iframe id="vnc" title="Kali GNU/Linux desktop"
             allow="clipboard-read; clipboard-write; fullscreen"></iframe>
     <div class="vm-status">
-      <span>Kali GNU/Linux Rolling &middot; native LXC/Docker &middot; no QEMU</span>
+      <span>Kali GNU/Linux Rolling &middot; 512 GB USB card (FAT32) &middot; dual boot with Windows 11 Pro</span>
       <span class="vm-link"><i class="vm-led"></i> Connected</span>
     </div>
   </div>

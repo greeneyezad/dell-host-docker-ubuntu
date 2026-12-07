@@ -207,6 +207,114 @@ body.embed .vm-title,
 body.embed .vm-toolbar,
 body.embed .vm-status{display:none}
 
+/* ---------- Windows 11 Pro (Windows Boot Manager) ---------- */
+#win11{background:#000}
+.win-boot{
+  position:absolute; inset:0; display:none; flex-direction:column;
+  align-items:center; justify-content:center; gap:26px; background:#000;
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+}
+.win-boot.show{display:flex}
+.win-boot p{margin:0; font-size:13px; color:#dfe8f5; letter-spacing:.02em}
+.win-logo{width:72px; height:72px; fill:#eaf3ff}
+.win-spin{position:relative; width:26px; height:26px; animation:spin 1.15s linear infinite}
+.win-spin i{
+  position:absolute; left:50%; top:50%; width:5px; height:5px; margin:-2.5px 0 0 -2.5px;
+  border-radius:50%; background:#fff;
+}
+.win-spin i:nth-child(1){transform:rotate(0deg) translateY(-11px); opacity:1}
+.win-spin i:nth-child(2){transform:rotate(72deg) translateY(-11px); opacity:.78}
+.win-spin i:nth-child(3){transform:rotate(144deg) translateY(-11px); opacity:.56}
+.win-spin i:nth-child(4){transform:rotate(216deg) translateY(-11px); opacity:.34}
+.win-spin i:nth-child(5){transform:rotate(288deg) translateY(-11px); opacity:.2}
+
+.win-desk{
+  position:absolute; inset:0; display:none; overflow:hidden; color:#fff;
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(95% 80% at 50% 116%, rgba(96,205,255,.85) 0%, rgba(12,96,220,.55) 36%, rgba(4,20,60,0) 68%),
+    radial-gradient(70% 60% at 10% 6%, rgba(0,140,255,.42) 0%, rgba(4,20,60,0) 66%),
+    linear-gradient(158deg, #0a2a6b 0%, #062255 42%, #030d24 100%);
+}
+.win-desk.show{display:block}
+.win-desk::after{
+  content:"Windows 11 Pro"; position:absolute; right:20px; bottom:16px;
+  font-size:11px; color:rgba(255,255,255,.55); letter-spacing:.02em;
+}
+
+.win-deskicons{position:absolute; top:18px; left:18px; display:flex; flex-direction:column; gap:12px}
+.win-dicon{
+  width:88px; padding:8px 4px; border:0; border-radius:6px; background:none; color:#fff;
+  font:inherit; font-size:11.5px; cursor:pointer;
+}
+.win-dicon:hover{background:rgba(255,255,255,.14)}
+.win-dicon-art{display:block; width:34px; height:30px; margin:0 auto 6px; border-radius:3px}
+.win-bin{background:linear-gradient(180deg,#e2ecf9,#b9c8dc)}
+.win-pc{background:#0a5bd3; box-shadow:inset 0 -8px 0 0 #dbe8f8}
+
+.win-taskbar{
+  position:absolute; left:50%; bottom:10px; transform:translateX(-50%);
+  display:flex; align-items:center; gap:4px; padding:6px 10px;
+  background:rgba(30,35,44,.82); border:1px solid rgba(255,255,255,.12); border-radius:12px;
+  box-shadow:0 12px 34px rgba(0,0,0,.45); backdrop-filter:blur(18px);
+}
+.win-start, .win-app, .win-power{
+  width:34px; height:34px; display:grid; place-items:center; padding:0;
+  border:0; border-radius:8px; background:transparent; color:#eaf2ff;
+  font:inherit; font-size:14px; cursor:pointer;
+}
+.win-start:hover, .win-app:hover, .win-power:hover{background:rgba(255,255,255,.14)}
+.win-start svg{width:17px; height:17px; fill:#eaf2ff}
+.win-app[title="Microsoft Edge"]{font-size:16px; font-style:italic; font-weight:700}
+.win-tray{display:flex; align-items:center; gap:8px; padding:0 2px 0 10px; font-size:11.5px; color:#dfe8f5}
+.win-power{font-size:15px}
+
+.win-menu{
+  position:absolute; left:50%; bottom:60px; transform:translateX(-50%) translateY(10px);
+  width:min(540px, 88vw); padding:16px 16px 12px;
+  background:rgba(32,37,46,.94); border:1px solid rgba(255,255,255,.12); border-radius:14px;
+  box-shadow:0 24px 60px rgba(0,0,0,.55); backdrop-filter:blur(24px);
+  opacity:0; pointer-events:none; transition:opacity .12s ease, transform .12s ease;
+}
+.win-menu.show{opacity:1; pointer-events:auto; transform:translateX(-50%) translateY(0)}
+.win-menu-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:12px}
+.win-menu-head > span:first-child{font-size:13px; font-weight:600}
+.win-menu-sub{font-size:11px; color:#9aa7b8}
+.win-tiles{display:grid; grid-template-columns:repeat(3, 1fr); gap:6px}
+.win-tile{
+  display:flex; align-items:center; gap:10px; padding:9px 10px; border:0; border-radius:8px;
+  background:rgba(255,255,255,.05); color:#eaf2ff; font:inherit; font-size:12px;
+  text-align:left; cursor:pointer;
+}
+.win-tile:hover{background:rgba(255,255,255,.13)}
+.win-tile-ico{
+  width:28px; height:28px; flex:none; display:grid; place-items:center; border-radius:7px;
+  background:#3a4252; font-size:13px; font-weight:600;
+}
+.tile-files{background:#e0a33a; color:#231a05}
+.tile-term{background:#1d2430; color:#7ee0a8; font-size:11px}
+.tile-edge{background:#0a84d8; color:#fff; font-style:italic}
+.tile-photos{background:#7b5bd6; color:#fff}
+.tile-store{background:#1f9e8a; color:#fff}
+.win-menu-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:12px}
+.win-menu-head > span:first-child{font-size:13px; font-weight:600}
+.win-menu-sub{font-size:11px; color:#9aa7b8}
+.win-tiles{display:grid; grid-template-columns:repeat(3, 1fr); gap:6px}
+.win-menu-foot{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,.12);
+}
+.win-user{display:flex; align-items:center; gap:9px; font-size:12.5px}
+.win-avatar{
+  width:26px; height:26px; border-radius:50%; display:grid; place-items:center;
+  background:linear-gradient(135deg,#4cc2ff,#0a5bd3); font-size:12px; font-weight:700;
+}
+.win-restart{
+  border:1px solid rgba(255,255,255,.2); border-radius:7px; padding:6px 11px;
+  background:rgba(255,255,255,.07); color:#eaf2ff; font:inherit; font-size:11.5px; cursor:pointer;
+}
+.win-restart:hover{background:rgba(255,255,255,.16)}
+
 @media (max-width:900px){
   .help,.status,.sect,.item,.grub-head,.grub-item,.setup-row,.setup-tab{font-size:12px}
   .bios-foot{font-size:11px}
