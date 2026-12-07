@@ -1,0 +1,213 @@
+/* Dell Precision 16s — firmware screens (POST, UEFI boot menu, BIOS setup). */
+
+:root{
+  --blue-text:#3f5cff;
+  --yellow:#ffff00;
+  --bar-blue:#0000cc;
+  --sel:#6e6e6e;
+  --dim:#8a8a8a;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:#000; color:#fff; overflow:hidden;
+  font-family:ui-monospace,"DejaVu Sans Mono","Liberation Mono",Consolas,monospace;
+  -webkit-font-smoothing:antialiased;
+}
+.screen{position:fixed; inset:0; display:none; flex-direction:column}
+.screen.active{display:flex}
+
+/* ---------- Dell logo splash ---------- */
+#splash{align-items:center; justify-content:center}
+/* The panel lights up: the logo fades in a moment after power-on, as on the
+   real machine, instead of appearing instantly on a black screen. */
+#splash .splash-mark{opacity:0; transition:opacity .55s ease}
+#splash.lit .splash-mark{opacity:1}
+.splash-mark{display:flex; flex-direction:column; align-items:center; gap:2.6vh}
+.dell-logo{width:clamp(110px,13vw,190px); height:auto; display:block}
+.spinner{position:relative; width:26px; height:26px; animation:spin 1.1s linear infinite}
+.spinner i{
+  position:absolute; top:0; left:50%; width:5px; height:5px; margin-left:-2.5px;
+  border-radius:50%; background:#fff; transform-origin:2.5px 13px;
+}
+.spinner i:nth-child(1){transform:rotate(0deg);   opacity:1}
+.spinner i:nth-child(2){transform:rotate(60deg);  opacity:.82}
+.spinner i:nth-child(3){transform:rotate(120deg); opacity:.64}
+.spinner i:nth-child(3){transform:rotate(120deg); opacity:.64}
+.spinner i:nth-child(4){transform:rotate(180deg); opacity:.46}
+.spinner i:nth-child(5){transform:rotate(240deg); opacity:.28}
+.spinner i:nth-child(6){transform:rotate(300deg); opacity:.14}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* POST progress bar and stage line, under the spinner like the real POST. */
+.post-progress{width:clamp(140px,15vw,230px); height:3px; background:#1b1b1b; overflow:hidden}
+.post-progress > i{display:block; height:100%; width:0; background:#007db8; transition:width .45s linear}
+.post-msg{margin:0; min-height:1.3em; font-size:.92vw; color:#6f6f6f; letter-spacing:.03em; text-align:center}
+/* Real Dell POST puts the two key hints together at the bottom centre. */
+.splash-keys{
+  position:fixed; left:50%; transform:translateX(-50%); bottom:2.4vh;
+  display:flex; gap:2.6vw;
+  font-size:1vw; letter-spacing:.04em; color:#6a6a6a;
+}
+.kbtn{
+  font:inherit; font-size:1vw; letter-spacing:.04em; color:#8a8a8a;
+  background:none; border:0; padding:0; cursor:pointer;
+}
+.kbtn:hover,.kbtn:focus-visible{color:#cfe6ff; outline:none}
+.splash-foot{
+  position:fixed; left:2.6vw; bottom:2.6vh;
+  font-size:.86vw; color:#4a4a4a; letter-spacing:.04em;
+}
+
+/* Black hand-off between firmware stages (POST -> boot menu, POST -> Setup). */
+#fade{
+  position:fixed; inset:0; z-index:20; display:none;
+  align-items:center; justify-content:center; background:#000;
+}
+#fade.show{display:flex}
+#fade p{margin:0; font-size:1.02vw; color:#c9c9c9; letter-spacing:.05em}
+
+/* ---------- shared firmware chrome ---------- */
+.bios{padding:3.1vh 3.4vw 0}
+.help{margin:0; color:var(--blue-text); font-size:1.02vw; line-height:1.55; letter-spacing:.01em}
+.status{margin:2.4vh 0 0; color:var(--yellow); font-size:1.12vw; font-weight:700}
+
+.bios-foot{
+  position:fixed; left:0; right:0; bottom:0; height:5.2vh; min-height:34px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 2.2vw; background:var(--bar-blue); color:#fff;
+  font-size:1.02vw; letter-spacing:.02em;
+}
+.setup-foot{gap:1.6vw; justify-content:flex-start; font-size:.86vw}
+
+/* ---------- UEFI boot menu ---------- */
+#menu{padding:3.2vh 3.4vw 0}
+.help{margin:0; color:var(--blue-text); font-size:1.06vw; line-height:1.55}
+.status{margin:2.4vh 0 0; color:var(--yellow); font-size:1.1vw; font-weight:700}
+.sect{margin:2.8vh 0 .5vh; font-size:1.08vw; color:#fff; font-weight:700}
+.item{
+  display:block; width:fit-content; padding:.34vh 1.1vw; margin:0 0 .1vh;
+  font-size:1.08vw; color:#fff; white-space:nowrap; cursor:pointer;
+  border:1px solid transparent;
+}
+.item.sel{background:var(--sel); border-color:#9a9a9a}
+.item.dim{color:var(--dim)}
+
+/* ---------- GRUB ---------- */
+#grub{padding:3vh 3.4vw 0; justify-content:flex-start}
+.grub-head{margin:0 0 3.4vh 1.4vw; font-size:1.16vw; color:#fff}
+.grub-list{display:flex; flex-direction:column; gap:.2vh}
+.grub-item{padding:.4vh 1.2vw; font-size:1.1vw; width:fit-content; cursor:pointer; border:1px solid transparent}
+.grub-item.sel{background:#e8e8e8; color:#000; border-color:#fff}
+.grub-help{margin:4vh 0 0 1.4vw; font-size:.98vw; line-height:1.6; color:#bdbdbd}
+.grub-bar{position:fixed; left:0; right:0; bottom:0; height:4.4vh; min-height:28px; background:#0a0a0a;
+  border-top:1px solid #303030; color:#a8a8a8; font-size:.92vw; display:flex; align-items:center;
+  padding:0 2.2vw}
+
+/* ---------- kernel boot log ---------- */
+#boot{padding:3vh 3vw}
+.boot-log{font-size:.94vw; line-height:1.62; color:#cfcfcf; white-space:pre-wrap}
+.boot-log .ok{color:#5ee08a}
+
+/* ---------- BIOS setup ---------- */
+.setup-head{
+  display:flex; align-items:center; gap:2.4vw; padding:1.6vh 2.4vw;
+  border-bottom:1px solid #3a3a3a; background:#0b0b0b;
+}
+.setup-brand{font-size:1.3vw; font-weight:700; letter-spacing:.04em; color:#fff}
+.setup-tabs{display:flex; gap:.2vw; flex-wrap:wrap}
+.setup-tab{padding:.5vh 1.1vw; font-size:1vw; color:#9a9a9a; cursor:pointer; border:1px solid transparent}
+.setup-tab.active{background:#1f3f7a; color:#fff; border-color:#4a7fd6}
+.setup-body{flex:1; display:flex; gap:2vw; padding:2.4vh 2.4vw; overflow:hidden}
+.setup-items{flex:1 1 58%; display:flex; flex-direction:column; gap:.1vh; overflow:hidden}
+.setup-group{margin:1.6vh 0 .5vh; font-size:1vw; color:#8fb4ff; font-weight:700}
+.setup-row{
+  display:flex; justify-content:space-between; gap:2vw; padding:.62vh 1vw;
+  font-size:1vw; cursor:pointer; border:1px solid transparent;
+}
+.setup-row.sel{background:var(--sel); border-color:#9a9a9a}
+.setup-row .val{color:#fff; white-space:nowrap}
+.setup-row.sel .val{color:#fff}
+.setup-help{
+  flex:0 0 34%; border-left:1px solid #3a3a3a; padding-left:1.6vw;
+  font-size:.94vw; line-height:1.65; color:#c8c8c8;
+}
+.setup-help h3{margin:0 0 .8vh; font-size:1vw; color:#fff; font-weight:700}
+.setup-help .kbd{margin-top:1.4vh; color:#8a8a8a; font-size:.86vw; line-height:1.7}
+
+/* ---------- flash / diagnostics / mebx / mode / device / recovery ---------- */
+#flash, #diag, #mebx, #mode, #device, #recovery{padding:3.2vh 3.4vw 0}
+.flash-body, .diag-body, .mebx-body, .mode-body, .device-body, .recovery-body{
+  margin-top:2.4vh; font-size:1.04vw; line-height:1.75; color:#e6e6e6; overflow:hidden;
+}
+.list-item{display:block; width:fit-content; padding:.3vh 1.1vw; border:1px solid transparent; cursor:pointer}
+.list-item.sel{background:var(--sel); border-color:#9a9a9a}
+.pass{color:#5ee08a}
+.warn{color:#ffcc55}
+.fail{color:#ff6b6b}
+.muted{color:var(--dim)}
+.progress{margin-top:2vh; width:46vw; max-width:620px; height:1.6vh; min-height:14px;
+  border:1px solid #6a6a6a; background:#111}
+.progress > i{display:block; height:100%; width:0; background:#3f6fff; transition:width .25s linear}
+.mebx-input{
+  margin-top:1.2vh; padding:.5vh 1vw; width:24ch; background:#000; color:#fff;
+  border:1px solid #6a6a6a; font:inherit; font-size:1.04vw; letter-spacing:.3em;
+}
+.mebx-input:focus{outline:1px solid #8fb4ff}
+
+/* ---------- live desktop: Hyper-V VMConnect enhanced-session chrome ---------- */
+#desktop{position:fixed; inset:0; display:none; background:#0a0a0a; z-index:30}
+#desktop.show{display:block}
+.vm-window{
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  background:#1b1b1b; color:#e6e6e6;
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+}
+.vm-title{
+  flex:none; height:34px; display:flex; align-items:center; gap:10px;
+  padding:0 8px 0 12px; background:#1f1f1f; border-bottom:1px solid #303030;
+  font-size:12.5px;
+}
+.vm-mark{
+  width:13px; height:13px; border-radius:2px; background:#0b6cbf; flex:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+}
+.vm-name{font-weight:600}
+.vm-kind{color:#9a9a9a}
+.vm-badge{
+  font-size:11px; color:#cfe6ff; background:#123a5e; border:1px solid #1d5c92;
+  border-radius:9px; padding:1px 8px;
+}
+.vm-winctl{margin-left:auto; display:flex; gap:2px}
+.vm-winctl button{
+  width:34px; height:26px; border:0; background:transparent; color:#d8d8d8;
+  font-size:12px; line-height:1; cursor:pointer; border-radius:3px;
+}
+.vm-winctl button:hover{background:#333}
+.vm-winctl button.vm-close:hover{background:#c42b1c; color:#fff}
+.vm-toolbar{
+  flex:none; display:flex; align-items:center; gap:6px; padding:5px 10px;
+  background:#2a2a2a; border-bottom:1px solid #3a3a3a; font-size:11.5px;
+}
+.vm-toolbar button{
+  font:inherit; font-size:11.5px; color:#e2e2e2; background:#3a3a3a;
+  border:1px solid #4a4a4a; border-radius:3px; padding:3px 10px; cursor:pointer;
+}
+.vm-toolbar button:hover{background:#474747}
+.vm-tool{color:#9a9a9a; margin-left:8px}
+#desktop iframe{flex:1; width:100%; border:0; background:#05080c}
+.vm-status{
+  flex:none; height:24px; display:flex; align-items:center; justify-content:space-between;
+  padding:0 12px; background:#1f1f1f; border-top:1px solid #303030;
+  font-size:11.5px; color:#a8a8a8;
+}
+.vm-link{display:flex; align-items:center; gap:7px; color:#9ad6b0}
+.vm-led{width:7px; height:7px; border-radius:50%; background:#3ddc97; flex:none}
+
+body.embed .vm-title,
+body.embed .vm-toolbar,
+body.embed .vm-status{display:none}
+
+@media (max-width:900px){
+  .help,.status,.sect,.item,.grub-head,.grub-item,.setup-row,.setup-tab{font-size:12px}
+  .bios-foot{font-size:11px}
+}
