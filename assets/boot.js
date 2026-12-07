@@ -107,6 +107,15 @@
     postTimers = [];
   }
 
+  /* ?desktop=1 (or #desktop) jumps straight to the live screen: the host page
+     links the Kali GNU/Linux Rolling entry here to stream the machine's screen
+     without replaying POST. */
+  var DIRECT = params.get('desktop') === '1' || location.hash === '#desktop';
+  if (DIRECT) {
+    stopPost();
+    startDesktop();
+  }
+
   /* Black hand-off between firmware stages, exactly like the real machine. */
   function fadeTo(message, done, ms) {
     fadeMsg.textContent = message || '';

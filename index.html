@@ -43,6 +43,13 @@
     background:linear-gradient(180deg,#1d5a86,#164565)}
   .btn.ghost{background:transparent; border-color:var(--line); color:var(--muted); font-weight:500}
   .btn:hover{filter:brightness(1.12)}
+  a.pill{text-decoration:none; color:var(--muted)}
+  a.pill:hover{color:var(--ink); border-color:#2f5f85}
+  h2 a.live-link{color:inherit; text-decoration:none}
+  h2 a.live-link:hover{color:var(--accent); text-decoration:underline}
+  a.live-hint{font-size:11.5px; font-weight:600; color:var(--accent); text-decoration:none;
+    border:1px solid #2f5f85; border-radius:999px; padding:3px 9px; margin-left:8px; vertical-align:3px}
+  a.live-hint:hover{background:#1d5a86; color:#dff0ff}
   .screen{position:relative; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#05080c;
     aspect-ratio:16/10; box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
   .screen iframe{position:absolute; inset:0; width:100%; height:100%; border:0; background:#05080c}
@@ -88,9 +95,13 @@
       <div class="guest-head">
         <div>
           <p class="eyebrow">Native LXC/Docker computer</p>
-          <h2>Kali GNU/Linux Rolling</h2>
+          <h2><a class="live-link" href="boot.html?desktop=1" target="_blank" rel="noopener"
+                 title="Open the live screen of the Dell Precision 16s">Kali GNU/Linux Rolling</a><a
+                 class="live-hint" href="boot.html?desktop=1" target="_blank" rel="noopener"
+                 title="Stream the live screen of the Dell Precision 16s">live screen &#8599;</a></h2>
         </div>
-        <span class="pill"><span class="dot"></span> Running</span>
+        <a class="pill" href="boot.html?desktop=1" target="_blank" rel="noopener"
+           title="Open the live screen of the Dell Precision 16s"><span class="dot"></span> Running</a>
       </div>
       <p class="lead">
         Pre-installed Kali GNU/Linux Rolling with the XFCE desktop, running as a container
