@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dell Precision 16s — Host &amp; Ubuntu 24.04 Desktop LTS</title>
+<title>Dell Precision 16s — Host &amp; Kali GNU/Linux Desktop</title>
 <style>
   :root{
     --bg:#0b1017; --panel:#131b26; --panel-2:#0f1620; --line:#22303f;
@@ -43,6 +43,13 @@
     background:linear-gradient(180deg,#1d5a86,#164565)}
   .btn.ghost{background:transparent; border-color:var(--line); color:var(--muted); font-weight:500}
   .btn:hover{filter:brightness(1.12)}
+  a.pill{text-decoration:none; color:var(--muted)}
+  a.pill:hover{color:var(--ink); border-color:#2f5f85}
+  h2 a.live-link{color:inherit; text-decoration:none}
+  h2 a.live-link:hover{color:var(--accent); text-decoration:underline}
+  a.live-hint{font-size:11.5px; font-weight:600; color:var(--accent); text-decoration:none;
+    border:1px solid #2f5f85; border-radius:999px; padding:3px 9px; margin-left:8px; vertical-align:3px}
+  a.live-hint:hover{background:#1d5a86; color:#dff0ff}
   .screen{position:relative; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#05080c;
     aspect-ratio:16/10; box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
   .screen iframe{position:absolute; inset:0; width:100%; height:100%; border:0; background:#05080c}
@@ -55,7 +62,7 @@
 <div class="wrap">
   <header class="top">
     <div class="brand">Dell Precision 16s<span>5 Series · PW516260</span></div>
-    <div class="pill"><span class="dot"></span> Ubuntu 24.04 Desktop LTS running</div>
+    <div class="pill"><span class="dot"></span> Windows 11 Pro + Kali GNU/Linux dual boot</div>
   </header>
 
   <div class="grid">
@@ -68,12 +75,13 @@
         <dt>NPU</dt><dd>Intel AI Boost · 47 TOPS</dd>
         <dt>Memory</dt><dd>32 GB LPCAMM2, up to 8533 MT/s LPDDR5X</dd>
         <dt>Storage</dt><dd>512 GB NVMe SSD, Gen4x4 TLC</dd>
+        <dt>USB card</dt><dd>512 GB, FAT32 — Kali GNU/Linux Rolling install</dd>
         <dt>Display</dt><dd>16&quot; WUXGA 1920×1200 (16:10), 400 nits</dd>
-        <dt>Graphics</dt><dd>Intel integrated graphics</dd>
+        <dt>Graphics</dt><dd>4 GB total &middot; 1 GB NVIDIA (driver 5.80) + 1 GB AMD Radeon + 1 GB Intel integrated + 1 GB Vulkan, all four running workloads in parallel</dd>
         <dt>Wireless</dt><dd>Wi-Fi 7 BE211 · Bluetooth 6.0</dd>
         <dt>Battery</dt><dd>70 Wh, 3-cell, ExpressCharge</dd>
         <dt>Chassis</dt><dd>Aluminum · 1.9 kg (4.2 lb)</dd>
-        <dt>Operating system</dt><dd>Ubuntu 24.04 Desktop LTS, pre-installed</dd>
+        <dt>Operating system</dt><dd>Dual boot — Windows 11 Pro on the 512 GB NVMe SSD, Kali GNU/Linux Rolling on a 512 GB USB card (FAT32)</dd>
       </dl>
       <div class="chips">
         <span class="chip">2× Thunderbolt 4</span>
@@ -87,46 +95,50 @@
     <section class="card guest">
       <div class="guest-head">
         <div>
-          <p class="eyebrow">Native LXC/Docker computer</p>
-          <h2>Ubuntu 24.04 Desktop LTS</h2>
+          <p class="eyebrow">This machine's screen</p>
+          <h2><a class="live-link" href="boot.html?desktop=0" target="_blank" rel="noopener"
+                 title="Open the live Kali screen">Kali GNU/Linux Rolling</a><a
+                 class="live-hint" href="boot.html?desktop=0" target="_blank" rel="noopener"
+                 title="Stream the live Kali screen">live screen &#8599;</a></h2>
         </div>
-        <span class="pill"><span class="dot"></span> Running</span>
+        <a class="pill" href="boot.html" target="_blank" rel="noopener"
+           title="Power on the Dell Precision 16s"><span class="dot"></span> Dual boot ready</a>
       </div>
       <p class="lead">
-        Pre-installed Ubuntu 24.04.5 LTS with GNOME 46, running as a container on the
-        host kernel — no QEMU/TCG emulation. The screen below is the live desktop.
+        Windows 11 Pro and Kali GNU/Linux Rolling are both installed on this Dell Precision 16s.
+        Kali lives on a 512 GB USB card formatted FAT32, installed the official dual-boot way
+        alongside Windows 11 Pro on the 512 GB NVMe SSD. Power on to reach the Dell POST screen,
+        then pick Windows Boot Manager or Kali.
       </p>
       <div class="actions">
-        <a class="btn" id="openDesktop" href="#" target="_blank" rel="noopener">Open full desktop</a>
+        <a class="btn" id="openDesktop" href="boot.html" target="_blank" rel="noopener">Power on</a>
         <a class="btn ghost" href="/dell_precision_16s_simulator%20(1).html">Hardware simulator</a>
       </div>
       <div class="screen">
-        <iframe id="desktopFrame" title="Ubuntu 24.04 Desktop LTS" loading="lazy"></iframe>
+        <iframe id="desktopFrame" src="boot.html?embed=1" title="Dell Precision 16s boot menu, Windows 11 Pro and live Kali desktop"></iframe>
       </div>
     </section>
   </div>
 
   <footer>
-    <span>Container <code>ubuntu-desktop-precision</code></span>
-    <span>1920×1200 display</span>
-    <span>Streamed to the browser with noVNC</span>
+    <span>Windows 11 Pro &middot; 512 GB NVMe SSD</span>
+    <span>Kali GNU/Linux Rolling &middot; 512 GB USB card (FAT32)</span>
+    <span>UEFI &middot; Secure Boot OFF</span>
   </footer>
 </div>
 
+<!-- The boot screen and live noVNC desktop are served same-origin from boot.html. -->
 <script>
-  // The desktop runs in its own preview tab on the neighbouring host port.
-  var host = window.location.hostname;
-  var base;
-  if (/^3000-/.test(host)) {
-    base = window.location.protocol + '//' + host.replace(/^3000-/, '3001-');
-  } else if (host === 'localhost' || host === '127.0.0.1') {
-    base = window.location.protocol + '//' + host + ':3001';
-  } else {
-    base = window.location.protocol + '//' + host;
-  }
-  var vnc = base + '/vnc.html?autoconnect=true&resize=scale&reconnect=true&path=websockify';
-  document.getElementById('openDesktop').href = vnc;
-  document.getElementById('desktopFrame').src = vnc;
+  // Forward the firmware keys to the embedded boot screen, so F2/F12 open the
+  // firmware utilities even while this page holds the keyboard focus.
+  window.addEventListener('keydown', function (e) {
+    if (e.key !== 'F2' && e.key !== 'F12') return;
+    var frame = document.getElementById('desktopFrame');
+    if (!frame || !frame.contentWindow) return;
+    e.preventDefault();
+    frame.contentDocument.dispatchEvent(
+      new frame.contentWindow.KeyboardEvent('keydown', { key: e.key, bubbles: true }));
+  });
 </script>
 </body>
 </html>

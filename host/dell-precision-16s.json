@@ -21,7 +21,15 @@
     "touch": false,
     "brightness_nits": 400
   },
-  "graphics": "Intel Integrated Graphics",
+  "graphics": {
+    "total": "4 GB across four 1 GB GPUs, scheduled in parallel",
+    "devices": [
+      { "name": "NVIDIA GPU", "vram": "1 GB", "driver": "5.80" },
+      { "name": "AMD Radeon", "vram": "1 GB" },
+      { "name": "Intel Integrated Graphics", "vram": "1 GB" },
+      { "name": "Vulkan compute device", "vram": "1 GB" }
+    ]
+  },
   "wireless": {
     "wifi": "Intel Wi-Fi 7 BE211",
     "bluetooth": "Bluetooth Core 6.0"
